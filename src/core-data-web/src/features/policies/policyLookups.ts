@@ -1,0 +1,32 @@
+import type { ExcessCategory } from './policyTypes'
+
+// Same values the API validators accept. Will come from the Metadata area later.
+export const policyTypes = ['Fleet', 'Private']
+export const classesOfBusiness = ['Motor', 'Motor Fleet', 'Commercial Motor']
+export const subClassesOfBusiness = ['Private Car', 'Commercial Vehicle', 'Fleet', 'Motor Trade', 'Taxi / Private Hire']
+export const titles = ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr', 'Mx']
+
+export const coverTypes = [
+  { value: 'FullyComprehensive', label: 'Fully Comprehensive' },
+  { value: 'ThirdPartyOnly', label: 'Third Party Only' },
+  { value: 'ThirdPartyFireAndTheft', label: 'Third Party Fire and Theft' },
+  { value: 'Multiple', label: 'Multiple' },
+]
+
+export const adaptations = [
+  { value: 'PreferredCommunicationMethod', label: 'Preferred Communication Method (e.g. Post)' },
+  { value: 'PreferredCommunicationFormat', label: 'Preferred Communication Format (e.g. Large Font)' },
+  { value: 'OtherRequirements', label: 'Other Requirement(s)' },
+]
+
+export const excessCategories: { key: ExcessCategory; label: string }[] = [
+  { key: 'accidentalDamage', label: 'Accidental damage' },
+  { key: 'glassReplacement', label: 'Glass replacement' },
+  { key: 'glassRepair', label: 'Glass repair' },
+  { key: 'fireAndTheft', label: 'Fire and theft' },
+  { key: 'maliciousDamage', label: 'Malicious damage' },
+  { key: 'contents', label: 'Contents' },
+]
+
+export const labelOf = (list: { value: string; label: string }[], value: string | null | undefined) =>
+  list.find((x) => x.value === value)?.label ?? value ?? ''

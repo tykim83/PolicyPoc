@@ -1,0 +1,25 @@
+{
+  "id": "a3d9f1e0-5c2b-4b7a-9e14-6f8d2c0b1a01",
+  "type": "Entity",
+  "entityType": "Organisation",
+  "partitionKey": "a3d9f1e0-5c2b-4b7a-9e14-6f8d2c0b1a01",
+  "tenant": "claims",
+  "name": "Howden Insurance Brokers",
+  "phone": "020 7623 3806",
+  "address": {
+    "line1": "One Creechurch Place",
+    "line2": null,
+    "line3": null,
+    "town": "London",
+    "county": null,
+    "postcode": "EC3A 5AF",
+    "country": "United Kingdom"
+  },
+  "roles": [
+    "Broker"
+  ],
+  "supplierTypes": [],
+  "active": true,
+  "createdAt": "2026-12-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

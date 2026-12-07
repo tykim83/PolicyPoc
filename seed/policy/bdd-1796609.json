@@ -1,0 +1,120 @@
+{
+  "id": "5cd0149c-d2d5-585f-ba62-a7d23df91d2a",
+  "type": "Policy",
+  "partitionKey": "d3a59fab-bc31-5f75-88b3-2669992506d8",
+  "tenant": "claims",
+  "client": {
+    "clientId": "d3a59fab-bc31-5f75-88b3-2669992506d8",
+    "name": "Aviva Insurance Ltd"
+  },
+  "scheme": {
+    "schemeId": "99d28220-db80-5505-b24d-549326fa656e",
+    "name": "Aviva Private Motor"
+  },
+  "policyType": "Private",
+  "policyNumber": "BDD-1796609",
+  "coverType": "FullyComprehensive",
+  "startDate": "2026-03-14T00:00:00Z",
+  "endDate": "2027-03-13T23:59:00Z",
+  "cancelled": false,
+  "cancelledDate": null,
+  "yearOfAccount": null,
+  "classOfBusiness": "Motor",
+  "subClassOfBusiness": "Private Car",
+  "typeOfInsurer": "Insurer",
+  "deductible": null,
+  "currency": "GBP",
+  "insurer": null,
+  "brokers": [],
+  "policyholders": [
+    {
+      "id": "ph-1",
+      "isLead": true,
+      "type": "Person",
+      "title": "Mr",
+      "firstName": "John",
+      "middleName": null,
+      "lastName": "Smith",
+      "dateOfBirth": "1978-02-20",
+      "email": "john.smith@example.com",
+      "phone": "07700 900456",
+      "address": {
+        "line1": "12 Park Row",
+        "line2": null,
+        "line3": null,
+        "town": "Leeds",
+        "county": "West Yorkshire",
+        "postcode": "LS1 4AP",
+        "country": "United Kingdom"
+      },
+      "vulnerability": null,
+      "excessOverride": null
+    },
+    {
+      "id": "ph-2",
+      "isLead": false,
+      "type": "Person",
+      "title": "Mrs",
+      "firstName": "Emma",
+      "middleName": null,
+      "lastName": "Smith",
+      "dateOfBirth": "1980-07-02",
+      "email": null,
+      "phone": null,
+      "address": {
+        "line1": "12 Park Row",
+        "line2": null,
+        "line3": null,
+        "town": "Leeds",
+        "county": "West Yorkshire",
+        "postcode": "LS1 4AP",
+        "country": "United Kingdom"
+      },
+      "vulnerability": null,
+      "excessOverride": null
+    }
+  ],
+  "drivers": [],
+  "anyDriverUnnamed": {
+    "enabled": false,
+    "excessOverride": null
+  },
+  "excess": {
+    "accidentalDamage": {
+      "compulsory": 150,
+      "voluntary": 100
+    },
+    "glassReplacement": {
+      "compulsory": null,
+      "voluntary": null
+    },
+    "glassRepair": {
+      "compulsory": 50,
+      "voluntary": null
+    },
+    "fireAndTheft": {
+      "compulsory": null,
+      "voluntary": null
+    },
+    "maliciousDamage": {
+      "compulsory": null,
+      "voluntary": null
+    },
+    "contents": {
+      "compulsory": null,
+      "voluntary": null
+    }
+  },
+  "vehicles": [
+    {
+      "registration": "MV21KLM",
+      "make": "Volkswagen",
+      "model": "Golf",
+      "hasModifications": false,
+      "startDate": "2026-03-14",
+      "endDate": null
+    }
+  ],
+  "createdAt": "2026-12-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

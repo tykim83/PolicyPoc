@@ -1,0 +1,25 @@
+{
+  "id": "f14fc274-5eb6-5502-921a-5f6383c76b79",
+  "type": "Entity",
+  "entityType": "Organisation",
+  "partitionKey": "f14fc274-5eb6-5502-921a-5f6383c76b79",
+  "tenant": "claims",
+  "name": "Zurich Insurance plc",
+  "phone": null,
+  "address": {
+    "line1": "The Zurich Centre",
+    "line2": null,
+    "line3": null,
+    "town": "Fareham",
+    "county": "Hampshire",
+    "postcode": "PO15 7JZ",
+    "country": "United Kingdom"
+  },
+  "roles": [
+    "Insurer"
+  ],
+  "supplierTypes": [],
+  "active": true,
+  "createdAt": "2026-12-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

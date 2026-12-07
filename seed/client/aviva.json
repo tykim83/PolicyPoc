@@ -1,0 +1,25 @@
+{
+  "id": "d3a59fab-bc31-5f75-88b3-2669992506d8",
+  "type": "Client",
+  "partitionKey": "d3a59fab-bc31-5f75-88b3-2669992506d8",
+  "tenant": "claims",
+  "name": "Aviva Insurance Ltd",
+  "clientType": "Insurer",
+  "schemes": [
+    {
+      "id": "90104756-d9b0-5a87-be03-112b35adf2b5",
+      "name": "Aviva Fleet Scheme",
+      "currencies": [
+        "GBP"
+      ]
+    },
+    {
+      "id": "99d28220-db80-5505-b24d-549326fa656e",
+      "name": "Aviva Private Motor",
+      "currencies": [
+        "GBP"
+      ]
+    }
+  ],
+  "active": true
+}

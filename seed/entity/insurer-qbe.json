@@ -1,0 +1,25 @@
+{
+  "id": "d1f6a8b3-4e2c-4c7d-9b31-5a0e2f8c6d03",
+  "type": "Entity",
+  "entityType": "Organisation",
+  "partitionKey": "d1f6a8b3-4e2c-4c7d-9b31-5a0e2f8c6d03",
+  "tenant": "claims",
+  "name": "QBE UK Ltd",
+  "phone": "020 7105 4000",
+  "address": {
+    "line1": "30 Fenchurch Street",
+    "line2": null,
+    "line3": null,
+    "town": "London",
+    "county": null,
+    "postcode": "EC3M 3BD",
+    "country": "United Kingdom"
+  },
+  "roles": [
+    "Insurer"
+  ],
+  "supplierTypes": [],
+  "active": true,
+  "createdAt": "2026-12-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

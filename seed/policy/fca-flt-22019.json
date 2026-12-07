@@ -1,0 +1,99 @@
+{
+  "id": "3a97a6df-5bcf-5f29-aa38-8292110fd6ea",
+  "type": "Policy",
+  "partitionKey": "6766b284-b274-58da-a034-5a9d6269cc39",
+  "tenant": "claims",
+  "client": {
+    "clientId": "6766b284-b274-58da-a034-5a9d6269cc39",
+    "name": "Fiat - Chrysler Finance Europe, UK Branch"
+  },
+  "scheme": {
+    "schemeId": "b09195c8-0b91-518f-83cc-aeffbfce20c7",
+    "name": "FCA Fleet UK"
+  },
+  "policyType": "Fleet",
+  "policyNumber": "FCA-FLT-22019",
+  "coverType": "FullyComprehensive",
+  "startDate": "2026-04-01T00:00:00Z",
+  "endDate": "2027-03-31T23:59:00Z",
+  "cancelled": false,
+  "cancelledDate": null,
+  "yearOfAccount": 2026,
+  "classOfBusiness": "Motor Fleet",
+  "subClassOfBusiness": "Fleet",
+  "typeOfInsurer": "NonInsurer",
+  "deductible": 1000,
+  "currency": "GBP",
+  "insurer": {
+    "entityId": "702f5bcb-8cbb-52d8-a73b-2b2cabbfed7f",
+    "name": "AXA Insurance UK plc"
+  },
+  "brokers": [
+    {
+      "entityId": "b7e4c2a1-9d3f-4e6b-8a25-0c1f7d9e3b02",
+      "name": "Marsh Ltd"
+    }
+  ],
+  "policyholders": [
+    {
+      "id": "ph-1",
+      "isLead": true,
+      "type": "Organisation",
+      "name": "Harbour Fleet Services Ltd",
+      "phone": "0117 496 0321",
+      "address": {
+        "line1": "2 Temple Quay",
+        "line2": null,
+        "line3": null,
+        "town": "Bristol",
+        "county": null,
+        "postcode": "BS1 6DZ",
+        "country": "United Kingdom"
+      },
+      "excessOverride": null
+    }
+  ],
+  "drivers": [],
+  "anyDriverUnnamed": {
+    "enabled": true,
+    "excessOverride": null
+  },
+  "excess": {
+    "accidentalDamage": {
+      "compulsory": 1000,
+      "voluntary": null
+    },
+    "glassReplacement": {
+      "compulsory": null,
+      "voluntary": null
+    },
+    "glassRepair": {
+      "compulsory": null,
+      "voluntary": null
+    },
+    "fireAndTheft": {
+      "compulsory": null,
+      "voluntary": null
+    },
+    "maliciousDamage": {
+      "compulsory": null,
+      "voluntary": null
+    },
+    "contents": {
+      "compulsory": null,
+      "voluntary": null
+    }
+  },
+  "vehicles": [
+    {
+      "registration": "YK19ABC",
+      "make": "Fiat",
+      "model": "500",
+      "hasModifications": false,
+      "startDate": "2026-04-01",
+      "endDate": null
+    }
+  ],
+  "createdAt": "2026-12-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

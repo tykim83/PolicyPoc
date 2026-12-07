@@ -1,0 +1,81 @@
+using CoreData.Api.Features.Clients.Shared;
+using CoreData.Api.Features.Clients;
+using CoreData.Api.Features.Entities.Shared;
+using CoreData.Api.Features.Entities;
+using CoreData.Api.Shared.Cosmos;
+using FluentValidation.Results;
+
+namespace CoreData.Api.Features.Policies.Shared;
+
+// Client, scheme, insurer and brokers as they will be stored on the policy.
+public sealed record PolicyReferences(
+    ClientRef Client,
+    SchemeRef Scheme,
+    string ClientType,
+    EntityRef? Insurer,
+    IReadOnlyList<EntityRef> Brokers);
+
+// Checks the form against the other containers and builds the { id, name } references.
+// Shared by CreatePolicy and UpdatePolicy.
+public sealed class PolicyReferenceResolver(CosmosContainers cosmos)
+{
+    public async Task<(PolicyReferences? References, List<ValidationFailure> Errors)> ResolveAsync(PolicyForm form, CancellationToken ct)
+    {
+        var errors = new List<ValidationFailure>();
+
+        var client = await cosmos.Client.TryReadAsync<ClientDocument>(form.ClientId, form.ClientId, ct);
+        if (client is null)
+        {
+            errors.Add(new("clientId", "Client not found"));
+            return (null, errors);
+        }
+
+        var scheme = client.Schemes.FirstOrDefault(s => s.Id == form.SchemeId);
+        if (scheme is null)
+            errors.Add(new("schemeId", "Scheme not found for this client"));
+        else if (form.Currency is null || !scheme.Currencies.Contains(form.Currency))
+            errors.Add(new("currency", $"Currency must be one of the scheme's: {string.Join(", ", scheme.Currencies)}"));
+
+        // When the client is an insurer, it is the insurer; otherwise an insurer is picked.
+        var clientIsInsurer = client.ClientType == PolicyLookups.InsurerClientType;
+
+        EntityRef? insurer = null;
+        if (clientIsInsurer && form.InsurerId is not null)
+            errors.Add(new("insurerId", "The client is the insurer, so no insurer is needed"));
+        else if (!clientIsInsurer && form.InsurerId is null)
+            errors.Add(new("insurerId", "Select an insurer"));
+        else if (form.InsurerId is not null)
+            insurer = await ReadEntityAsync(form.InsurerId, EntityRoles.Insurer, "insurerId", errors, ct);
+
+        var brokers = new List<EntityRef>();
+        for (var i = 0; i < form.BrokerIds.Count; i++)
+        {
+            var broker = await ReadEntityAsync(form.BrokerIds[i], EntityRoles.Broker, $"brokerIds[{i}]", errors, ct);
+            if (broker is not null) brokers.Add(broker);
+        }
+
+        if (errors.Count > 0) return (null, errors);
+
+        var references = new PolicyReferences(
+            new ClientRef(client.Id, client.Name),
+            new SchemeRef(scheme!.Id, scheme.Name),
+            client.ClientType,
+            insurer,
+            brokers);
+
+        return (references, errors);
+    }
+
+    private async Task<EntityRef?> ReadEntityAsync(string id, string role, string field, List<ValidationFailure> errors, CancellationToken ct)
+    {
+        var entity = await cosmos.Entity.TryReadAsync<EntityDocument>(id, id, ct);
+
+        if (entity is null || !entity.Roles.Contains(role))
+        {
+            errors.Add(new(field, $"{role} not found"));
+            return null;
+        }
+
+        return new EntityRef(entity.Id, entity.Name);
+    }
+}

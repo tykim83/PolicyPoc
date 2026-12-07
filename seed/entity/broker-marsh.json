@@ -1,0 +1,25 @@
+{
+  "id": "b7e4c2a1-9d3f-4e6b-8a25-0c1f7d9e3b02",
+  "type": "Entity",
+  "entityType": "Organisation",
+  "partitionKey": "b7e4c2a1-9d3f-4e6b-8a25-0c1f7d9e3b02",
+  "tenant": "claims",
+  "name": "Marsh Ltd",
+  "phone": "020 7357 1000",
+  "address": {
+    "line1": "1 Tower Place West",
+    "line2": null,
+    "line3": null,
+    "town": "London",
+    "county": null,
+    "postcode": "EC3R 5BU",
+    "country": "United Kingdom"
+  },
+  "roles": [
+    "Broker"
+  ],
+  "supplierTypes": [],
+  "active": true,
+  "createdAt": "2026-12-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

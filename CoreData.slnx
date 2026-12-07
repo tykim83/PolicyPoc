@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CoreData.Api/CoreData.Api.csproj" />
+    <Project Path="src/CoreData.AppHost/CoreData.AppHost.csproj" />
+    <Project Path="src/CoreData.ServiceDefaults/CoreData.ServiceDefaults.csproj" />
+  </Folder>
+</Solution>

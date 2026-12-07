@@ -1,0 +1,19 @@
+{
+  "id": "6766b284-b274-58da-a034-5a9d6269cc39",
+  "type": "Client",
+  "partitionKey": "6766b284-b274-58da-a034-5a9d6269cc39",
+  "tenant": "claims",
+  "name": "Fiat - Chrysler Finance Europe, UK Branch",
+  "clientType": "NonInsurer",
+  "schemes": [
+    {
+      "id": "b09195c8-0b91-518f-83cc-aeffbfce20c7",
+      "name": "FCA Fleet UK",
+      "currencies": [
+        "GBP",
+        "EUR"
+      ]
+    }
+  ],
+  "active": true
+}

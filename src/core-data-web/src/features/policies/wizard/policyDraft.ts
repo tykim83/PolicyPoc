@@ -1,0 +1,170 @@
+import { emptyAddress } from '../../../shared/types'
+import type { Client } from '../../clients/clientTypes'
+import type { AnyDriverUnnamed, Driver, Excess, PolicyDetail, PolicyForm, Policyholder, Vehicle } from '../policyTypes'
+import { hasAnyValue } from '../excess'
+
+// What the wizard edits. Same as PolicyForm, except dates and times are separate
+// inputs and "overrides apply" is an explicit Yes/No.
+export type PolicyDraft = {
+  clientId: string
+  schemeId: string
+  policyType: string
+  policyNumber: string
+  coverType: string
+  startDate: string
+  startTime: string
+  endDate: string
+  endTime: string
+  cancelled: boolean
+  cancelledDate: string
+  cancelledTime: string
+  yearOfAccount: number | null
+  classOfBusiness: string
+  subClassOfBusiness: string
+  deductible: number | null
+  currency: string
+  insurerId: string
+  brokerIds: string[]
+  policyholders: Policyholder[]
+  drivers: Driver[]
+  anyDriverUnnamed: AnyDriverUnnamed
+  overridesApply: boolean
+  excess: Excess
+  vehicles: Vehicle[]
+}
+
+export const steps = ['Client', 'Policy details', 'Policy involvements', 'Policyholder & Drivers', 'Vehicles', 'Excesses', 'Review']
+
+const thisYear = new Date().getFullYear()
+export const yearsOfAccount = Array.from({ length: 6 }, (_, i) => String(thisYear + 1 - i))
+
+export const emptyDraft = (): PolicyDraft => ({
+  clientId: '', schemeId: '',
+  policyType: '', policyNumber: '', coverType: '',
+  startDate: '', startTime: '00:00', endDate: '', endTime: '23:59',
+  cancelled: false, cancelledDate: '', cancelledTime: '00:00',
+  yearOfAccount: thisYear, classOfBusiness: '', subClassOfBusiness: '',
+  deductible: null, currency: '',
+  insurerId: '', brokerIds: [],
+  policyholders: [newPolicyholder()], drivers: [], anyDriverUnnamed: { enabled: false, excessOverride: null },
+  overridesApply: false, excess: {}, vehicles: [],
+})
+
+const emptyPerson = () => ({
+  title: '', firstName: '', middleName: '', lastName: '', dateOfBirth: '', email: '', phone: '',
+  address: emptyAddress(), vulnerability: null, excessOverride: null,
+})
+
+export const newPolicyholder = (): Policyholder => ({ ...emptyPerson(), id: '', isLead: false, type: '', name: '' })
+export const newDriver = (startDate: string): Driver => ({ ...emptyPerson(), id: '', startDate, endDate: '' })
+export const newVehicle = (startDate: string): Vehicle => ({
+  registration: '', make: '', model: '', hasModifications: false, startDate, endDate: '',
+})
+
+export const isInsurerClient = (client: Client | undefined) => client?.clientType === 'Insurer'
+
+// Edit: fill the wizard from a saved policy. Stored times are UTC ("2026-01-01T00:00:00+00:00").
+export function draftFromPolicy(p: PolicyDetail): PolicyDraft {
+  const people = [...p.policyholders, ...p.drivers]
+  return {
+    clientId: p.client.clientId,
+    schemeId: p.scheme.schemeId,
+    policyType: p.policyType,
+    policyNumber: p.policyNumber,
+    coverType: p.coverType,
+    startDate: p.startDate.slice(0, 10),
+    startTime: p.startDate.slice(11, 16),
+    endDate: p.endDate?.slice(0, 10) ?? '',
+    endTime: p.endDate?.slice(11, 16) ?? '23:59',
+    cancelled: p.cancelled,
+    cancelledDate: p.cancelledDate?.slice(0, 10) ?? '',
+    cancelledTime: p.cancelledDate?.slice(11, 16) ?? '00:00',
+    yearOfAccount: p.yearOfAccount ?? thisYear,
+    classOfBusiness: p.classOfBusiness ?? '',
+    subClassOfBusiness: p.subClassOfBusiness ?? '',
+    deductible: p.deductible,
+    currency: p.currency ?? '',
+    insurerId: p.insurer?.entityId ?? '',
+    brokerIds: p.brokers.map((b) => b.entityId),
+    policyholders: p.policyholders.length
+      ? p.policyholders.map((h) => ({ ...h, address: h.address ?? emptyAddress() }))
+      : [newPolicyholder()],
+    drivers: p.drivers.map((d) => ({ ...d, address: d.address ?? emptyAddress() })),
+    anyDriverUnnamed: p.anyDriverUnnamed,
+    overridesApply: people.some((x) => x.excessOverride) || !!p.anyDriverUnnamed.excessOverride,
+    excess: p.excess,
+    vehicles: p.vehicles,
+  }
+}
+
+// Submit: the body for POST/PUT. Empty strings become null; overrides are dropped when "No".
+export function toForm(d: PolicyDraft): PolicyForm {
+  const keepOverride = (o: Excess | null) => (d.overridesApply && hasAnyValue(o) ? o : null)
+  const dateTime = (date: string, time: string) => (date ? `${date}T${time || '00:00'}:00Z` : null)
+
+  const form: PolicyForm = {
+    clientId: d.clientId,
+    schemeId: d.schemeId,
+    policyType: d.policyType,
+    policyNumber: d.policyNumber.trim(),
+    coverType: d.coverType,
+    startDate: dateTime(d.startDate, d.startTime),
+    endDate: dateTime(d.endDate, d.endTime),
+    cancelled: d.cancelled,
+    cancelledDate: d.cancelled ? dateTime(d.cancelledDate, d.cancelledTime) : null,
+    yearOfAccount: d.policyType === 'Fleet' ? d.yearOfAccount : null,
+    classOfBusiness: d.classOfBusiness,
+    subClassOfBusiness: d.subClassOfBusiness,
+    deductible: d.deductible,
+    currency: d.currency,
+    insurerId: d.insurerId,
+    brokerIds: d.brokerIds.filter(Boolean),
+    policyholders: d.policyholders.map((h) => ({ ...h, excessOverride: keepOverride(h.excessOverride) })),
+    drivers: d.drivers.map((x) => ({ ...x, excessOverride: keepOverride(x.excessOverride) })),
+    anyDriverUnnamed: {
+      enabled: d.anyDriverUnnamed.enabled,
+      excessOverride: d.anyDriverUnnamed.enabled ? keepOverride(d.anyDriverUnnamed.excessOverride) : null,
+    },
+    excess: d.excess,
+    vehicles: d.vehicles,
+  }
+
+  return JSON.parse(JSON.stringify(form, (_key, value) => (value === '' ? null : value)))
+}
+
+// Checks before moving to the next step (same rules as the mockup; the API checks everything again).
+export function validateStep(step: number, d: PolicyDraft, client: Client | undefined): string | null {
+  switch (step) {
+    case 0:
+      if (!d.clientId) return 'Select a client'
+      if (!d.schemeId) return 'Select a scheme'
+      return null
+    case 1:
+      if (!d.policyType || !d.policyNumber.trim() || !d.coverType || !d.startDate)
+        return 'Policy type, policy number, cover type and start date are required'
+      if (d.endDate && `${d.endDate}T${d.endTime}` < `${d.startDate}T${d.startTime}`) return 'End date must be after start date'
+      if (d.cancelled && !d.cancelledDate) return 'Cancelled date is required'
+      return null
+    case 2:
+      if (!isInsurerClient(client) && !d.insurerId) return 'Select an insurer'
+      if (d.brokerIds.some((id) => !id)) return 'Select a broker or remove the empty row'
+      return null
+    case 3: {
+      if (d.policyholders.length === 0) return 'Add at least one policyholder'
+      for (const [i, h] of d.policyholders.entries()) {
+        if (!h.type) return `Policyholder ${i + 1}: select Person or Organisation`
+        if (h.type === 'Organisation' && !h.name) return `Policyholder ${i + 1}: organisation name is required`
+        if (h.type === 'Person' && !h.lastName) return `Policyholder ${i + 1}: last name is required`
+      }
+      if (d.drivers.some((x) => !x.lastName)) return 'Each named driver needs a last name'
+      if (d.drivers.some((x) => !x.startDate)) return 'Each named driver needs a date cover started'
+      if (d.drivers.some((x) => x.endDate && x.startDate && x.endDate < x.startDate))
+        return 'Driver date cover ended must be after date cover started'
+      return null
+    }
+    case 4:
+      return d.vehicles.some((v) => !v.registration.trim()) ? 'Each vehicle needs a registration' : null
+    default:
+      return null
+  }
+}

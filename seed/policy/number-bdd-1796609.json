@@ -1,0 +1,6 @@
+{
+  "id": "BDD-1796609",
+  "type": "PolicyNumber",
+  "partitionKey": "policy-numbers",
+  "policyId": "5cd0149c-d2d5-585f-ba62-a7d23df91d2a"
+}
