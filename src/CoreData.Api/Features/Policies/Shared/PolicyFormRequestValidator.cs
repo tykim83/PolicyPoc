@@ -4,9 +4,9 @@ namespace CoreData.Api.Features.Policies.Shared;
 
 // Rules that only need the form itself. Rules that need the database
 // (client, scheme, insurer, brokers) are in PolicyReferenceResolver.
-public sealed class PolicyFormValidator : AbstractValidator<PolicyForm>
+public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormRequest>
 {
-    public PolicyFormValidator()
+    public PolicyFormRequestValidator()
     {
         // Step 1 – client
         RuleFor(x => x.ClientId).NotEmpty().WithMessage("Select a client");
@@ -77,7 +77,7 @@ public sealed class PolicyFormValidator : AbstractValidator<PolicyForm>
         return sent.Distinct().Count() == sent.Count;
     }
 
-    private static bool NotHaveNegativeExcess(PolicyForm form)
+    private static bool NotHaveNegativeExcess(PolicyFormRequest form)
     {
         var all = new[] { form.Excess, form.AnyDriverUnnamed.ExcessOverride }
             .Concat(form.Policyholders.Select(h => h.ExcessOverride))

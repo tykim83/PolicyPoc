@@ -1,4 +1,3 @@
-using System.Text.Json.Serialization;
 using CoreData.Api.Shared;
 
 namespace CoreData.Api.Features.Policies.Shared;
@@ -44,10 +43,6 @@ public sealed record PolicyDocument
     // Audit. CreatedBy / UpdatedBy come later, from the user's token.
     public DateTimeOffset CreatedAt { get; init; }
     public DateTimeOffset UpdatedAt { get; init; }
-
-    // Set by Cosmos on every write; used for optimistic concurrency (ETag / If-Match). Never written by us.
-    [JsonPropertyName("_etag"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? ETag { get; init; }
 }
 
 // References to documents in other containers: id + a snapshot of the name.

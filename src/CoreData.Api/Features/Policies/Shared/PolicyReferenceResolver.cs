@@ -19,7 +19,7 @@ public sealed record PolicyReferences(
 // Shared by CreatePolicy and UpdatePolicy.
 public sealed class PolicyReferenceResolver(CosmosContainers cosmos)
 {
-    public async Task<(PolicyReferences? References, List<ValidationFailure> Errors)> ResolveAsync(PolicyForm form, CancellationToken ct)
+    public async Task<(PolicyReferences? References, List<ValidationFailure> Errors)> ResolveAsync(PolicyFormRequest form, CancellationToken ct)
     {
         var errors = new List<ValidationFailure>();
 

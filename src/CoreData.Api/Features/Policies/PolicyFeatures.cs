@@ -20,12 +20,10 @@ public static class PolicyFeatures
         services.AddScoped<IValidator<GetPolicyByIdRequest>, GetPolicyByIdValidator>();
 
         services.AddScoped<CreatePolicyHandler>();
-        services.AddScoped<IValidator<CreatePolicyRequest>, CreatePolicyValidator>();
-
         services.AddScoped<UpdatePolicyHandler>();
-        services.AddScoped<IValidator<UpdatePolicyRequest>, UpdatePolicyValidator>();
 
-        // Shared by Create and Update
+        // Shared by Create and Update: both take the same body
+        services.AddScoped<IValidator<PolicyFormRequest>, PolicyFormRequestValidator>();
         services.AddScoped<PolicyReferenceResolver>();
 
         return services;

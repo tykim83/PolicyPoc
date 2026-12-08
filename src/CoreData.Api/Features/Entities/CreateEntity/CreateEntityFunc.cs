@@ -14,7 +14,7 @@ public sealed class CreateEntityFunc(CreateEntityHandler handler, IValidator<Cre
         [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "v1/entities")] HttpRequest req,
         CancellationToken ct)
     {
-        var request = await CreateEntityRequest.FromBodyAsync(req, ct);
+        var request = await RequestBody.ReadAsync<CreateEntityRequest>(req, ct);
 
         var validation = await validator.ValidateAsync(request, ct);
         if (!validation.IsValid) return validation.ToBadRequest();

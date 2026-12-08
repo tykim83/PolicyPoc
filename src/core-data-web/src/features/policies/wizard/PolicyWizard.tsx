@@ -48,14 +48,12 @@ export function PolicyWizard() {
     setError(null)
     try {
       const form = toForm(draft)
-      const saved = wizard.mode === 'create' ? await createPolicy(form) : await updatePolicy(wizard.policyId, form, wizard.etag)
+      const saved = wizard.mode === 'create' ? await createPolicy(form) : await updatePolicy(wizard.policyId, form)
       refreshList()
       if (wizard.mode === 'edit') refreshDetail()
       openPolicy(saved.id)
       setWizard(null)
     } catch (e) {
-      // 412: someone else saved first. Reload the policy so the next Edit starts from their version.
-      if (e instanceof ApiError && e.status === 412) refreshDetail()
       setError(e instanceof ApiError ? e.message : 'Could not save the policy')
     } finally {
       setSaving(false)

@@ -1,4 +1,3 @@
-using System.Text.Json.Serialization;
 using CoreData.Api.Features.Policies.Shared;
 
 namespace CoreData.Api.Features.Policies.GetPolicyById;
@@ -36,10 +35,6 @@ public sealed record GetPolicyByIdResponse
     public DateTimeOffset CreatedAt { get; init; }
     public DateTimeOffset UpdatedAt { get; init; }
 
-    // Sent as the ETag header, not in the body. PUT needs it back in If-Match.
-    [JsonIgnore]
-    public string? ETag { get; init; }
-
     public static GetPolicyByIdResponse FromDocument(PolicyDocument doc) => new()
     {
         Id = doc.Id,
@@ -67,6 +62,5 @@ public sealed record GetPolicyByIdResponse
         Vehicles = doc.Vehicles,
         CreatedAt = doc.CreatedAt,
         UpdatedAt = doc.UpdatedAt,
-        ETag = doc.ETag,
     };
 }

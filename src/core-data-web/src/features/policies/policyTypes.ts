@@ -92,8 +92,6 @@ export type PolicyDetail = {
   vehicles: Vehicle[]
   createdAt: string
   updatedAt: string
-  // From the ETag header (not the body); sent back as If-Match on edit.
-  etag: string
 }
 
 // Body of POST /api/v1/policies and PUT /api/v1/policies/{id}.

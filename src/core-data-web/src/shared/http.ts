@@ -14,26 +14,17 @@ export class ApiError extends Error {
 }
 
 export async function getJson<T>(path: string): Promise<T> {
-  return (await send<T>('GET', path)).data
-}
-
-// Same as getJson, plus the ETag header (needed to update the resource later).
-export function getJsonWithETag<T>(path: string): Promise<{ data: T; etag: string }> {
   return send<T>('GET', path)
 }
 
-export async function sendJson<T>(method: 'POST' | 'PUT', path: string, body: unknown, ifMatch?: string): Promise<T> {
-  return (await send<T>(method, path, body, ifMatch)).data
+export function sendJson<T>(method: 'POST' | 'PUT', path: string, body: unknown): Promise<T> {
+  return send<T>(method, path, body)
 }
 
-async function send<T>(method: string, path: string, body?: unknown, ifMatch?: string) {
-  const headers: Record<string, string> = {}
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
-  if (ifMatch) headers['If-Match'] = ifMatch
-
+async function send<T>(method: string, path: string, body?: unknown): Promise<T> {
   const response = await fetch(apiBase + path, {
     method,
-    headers,
+    headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   })
 
@@ -42,7 +33,7 @@ async function send<T>(method: string, path: string, body?: unknown, ifMatch?: s
     throw new ApiError(response.status, problem?.errors ?? {}, problem?.detail ?? problem?.title)
   }
 
-  return { data: (await response.json()) as T, etag: response.headers.get('ETag') ?? '' }
+  return (await response.json()) as T
 }
 
 // Builds "?a=1&b=2", skipping empty values.

@@ -1,9 +1,9 @@
 namespace CoreData.Api.Features.Policies.Shared;
 
 // What the user fills in on the Add/Edit policy wizard.
-// Body of both CreatePolicyRequest and UpdatePolicyRequest.
+// The request of both CreatePolicy and UpdatePolicy (POST and PUT /policies); Update gets the id from the route.
 // Names (client, scheme, insurer, brokers) are not sent: the server looks them up from the ids.
-public record PolicyForm
+public sealed record PolicyFormRequest
 {
     public string ClientId { get; init; } = "";
     public string SchemeId { get; init; } = "";

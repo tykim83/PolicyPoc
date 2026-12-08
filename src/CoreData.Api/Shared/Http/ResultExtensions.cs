@@ -10,7 +10,6 @@ public static class ResultExtensions
     {
         Failure.None => onSuccess(result.Value!),
         Failure.NotFound => Problems.NotFound(),
-        Failure.PreconditionFailed => Problems.PreconditionFailed(),
         Failure.Conflict => new ConflictObjectResult(new ValidationResult(result.Errors).ToProblemDetails()),
         _ => new ValidationResult(result.Errors).ToBadRequest(),
     };

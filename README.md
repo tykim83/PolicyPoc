@@ -22,9 +22,9 @@ Everything is under `/api/v1`. A breaking change gets a new `v2/...` route in it
 | | Route | |
 |---|---|---|
 | GET | `/policies` | filters: `policyType`, `classOfBusiness`, `search` (policy number) |
-| GET | `/policies/{id}` | returns an `ETag` header |
+| GET | `/policies/{id}` | |
 | POST | `/policies` | 201, 400, 409 number taken |
-| PUT | `/policies/{id}` | needs `If-Match`: 428 without it, 412 if someone saved first |
+| PUT | `/policies/{id}` | 200, 400, 404, 409 number taken |
 | GET | `/clients` | with their schemes |
 | GET | `/entities` | `role` = `Insurer` / `Broker` |
 | GET | `/entities/{id}` | |
@@ -48,7 +48,7 @@ Unexpected errors are a 500 with a `traceId`.
 - **Unique policy numbers**: Cosmos unique keys only work inside one partition, so each number has a
   reservation document (`partitionKey: "policy-numbers"`, id = the number). A second insert with the same id fails,
   even when two saves arrive together.
-- **Concurrent edits**: optimistic, using the Cosmos `_etag` as the HTTP ETag.
+- **Concurrent edits**: last save wins for now (see ETag below).
 - **Person ids**: policyholders and drivers keep their id across edits; new ones get a GUID.
 - **Audit**: `createdAt` / `updatedAt` on policies and entities.
 
@@ -57,7 +57,7 @@ Unexpected errors are a 500 with a `traceId`.
 ```
 src/CoreData.Api/
   Features/<Area>/
-    <Feature>/      Func, Request, Response, Handler, Validator
+    <Feature>/      Func, Request, Response, Handler, Validator (unless it uses the area's shared one)
     Shared/         used by more than one feature of the area
     <Area>Features.cs   DI registration
   Shared/           used by every area: Cosmos, Http (ProblemDetails, middleware), Result
@@ -67,22 +67,29 @@ src/core-data-web/src/
 
 ## Conventions
 
-- Func = HTTP only. Handler = the work, returns `Result<T>` when it can fail for a business reason.
-- Requests/responses are records with `init`; mapping is a static `From…` method.
+- Func = HTTP only: reads route, query and body, validates, maps to the request. Handler = the work, returns `Result<T>` when it can fail for a business reason.
+- Requests/responses are records with `init`; mapping is a static `From…` method. No inheritance: when two
+  features take the same body they share one request in `Shared` (`PolicyFormRequest` for create/update policy).
 - Share rules, repeat shapes. Move code to `Shared` when a second feature needs the same rule, not because it looks similar.
 - Front end: server data in async Jotai atoms (`atomWithRefresh` after a save), UI state in plain atoms.
 
 New feature: add `Features/<Area>/<Feature>/`, register it in `<Area>Features.cs`.
 
-## Before production
+## Must have before SMK / UAT
 
 - **Auth**: every function is anonymous. Add Entra ID and role checks on writes.
-- **Tenant**: documents have `tenant` but no query filters on it. Take it from the token and filter everywhere.
 - **Audit by user**: add `createdBy` / `updatedBy` from the token's name.
-- **Paging**: lists return everything. Add `pageSize` + Cosmos continuation token.
-- **Search**: only matches the policy number.
 - **Tests**: none yet. Validators and handlers unit-test as they are; integration tests can use the Aspire emulator.
 - **Logging**: only unhandled errors are logged.
+
+## Must have before prod
+
+- **ETag**: two people editing the same policy → the second save silently overwrites the first.
+  Return the Cosmos `_etag` as the `ETag` header on GET, require `If-Match` on PUT (428 without it,
+  412 when stale) and pass it to Cosmos as `IfMatchEtag`.
+- **Tenant**: documents have `tenant` but no query filters on it. Take it from the token and filter everywhere.
+- **Paging**: lists return everything. Add `pageSize` + Cosmos continuation token.
+- **Search**: only matches the policy number.
 - **Cross-partition reads**: get/update policy by id query across clients. Fine now; at scale route by client
   or keep an id → client lookup.
 

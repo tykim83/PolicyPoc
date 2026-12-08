@@ -23,7 +23,6 @@ public sealed class GetPolicyByIdFunc(GetPolicyByIdHandler handler, IValidator<G
         var response = await handler.HandleAsync(request, ct);
         if (response is null) return Problems.NotFound();
 
-        req.HttpContext.Response.Headers.ETag = response.ETag;
         return new OkObjectResult(response);
     }
 }
