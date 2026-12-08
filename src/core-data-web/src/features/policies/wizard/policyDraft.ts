@@ -58,7 +58,10 @@ const emptyPerson = () => ({
 export const newPolicyholder = (): Policyholder => ({ ...emptyPerson(), id: '', isLead: false, type: '', name: '' })
 export const newDriver = (startDate: string): Driver => ({ ...emptyPerson(), id: '', startDate, endDate: '' })
 export const newVehicle = (startDate: string): Vehicle => ({
-  registration: '', make: '', model: '', hasModifications: false, startDate, endDate: '',
+  id: '', registration: '', registrationDate: '', registeredOwner: '', vehicleType: '', make: '', model: '', fuel: '',
+  value: null, annualMileage: null, currentMileage: null, securityDevice: '', modifications: '',
+  trackingFitted: false, garagedOvernight: false, leftHandDrive: false, trailerAttached: false, hazardousGoods: false, carriesSignage: false,
+  notes: '', startDate, endDate: '',
 })
 
 export const isInsurerClient = (client: Client | undefined) => client?.clientType === 'Insurer'
@@ -163,8 +166,25 @@ export function validateStep(step: number, d: PolicyDraft, client: Client | unde
       return null
     }
     case 4:
-      return d.vehicles.some((v) => !v.registration.trim()) ? 'Each vehicle needs a registration' : null
+      if (d.vehicles.some((v) => !v.registration.trim())) return 'Each vehicle needs a registration'
+      if (d.vehicles.some((v) => v.endDate && v.startDate && v.endDate < v.startDate))
+        return 'Vehicle date cover ended must be after date cover started'
+      if (onCoverTwice(d.vehicles)) return `${onCoverTwice(d.vehicles)} is on cover twice at the same time`
+      return null
     default:
       return null
   }
+}
+
+// Same rule as the API: a registration can come back on cover later, but not with overlapping dates.
+// Returns the first registration that overlaps, or null.
+function onCoverTwice(vehicles: Vehicle[]): string | null {
+  const reg = (v: Vehicle) => v.registration.replace(/\s/g, '').toUpperCase()
+  for (let i = 0; i < vehicles.length; i++)
+    for (let j = i + 1; j < vehicles.length; j++) {
+      const [a, b] = [vehicles[i], vehicles[j]]
+      if (reg(a) !== reg(b)) continue
+      if ((a.startDate || '0000') <= (b.endDate || '9999') && (b.startDate || '0000') <= (a.endDate || '9999')) return reg(a)
+    }
+  return null
 }

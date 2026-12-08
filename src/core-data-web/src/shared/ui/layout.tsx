@@ -33,3 +33,15 @@ export function Empty({ children }: { children: ReactNode }) {
 export function Info({ children }: { children: ReactNode }) {
   return <div className="info">{children}</div>
 }
+
+// Collapsible card with a title and tags, e.g. one per policyholder or vehicle.
+export function Accordion({ title, tags, open, children }: { title: string | null; tags: string[]; open?: boolean; children: ReactNode }) {
+  return (
+    <details className="accordion" open={open}>
+      <summary>
+        {title || 'N/A'} {tags.map((t) => <span key={t} className="tag">{t}</span>)}
+      </summary>
+      <div className="accordion-body">{children}</div>
+    </details>
+  )
+}

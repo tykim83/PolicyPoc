@@ -94,10 +94,33 @@ public sealed record AnyDriverUnnamed
 
 public sealed record Vehicle
 {
+    // Kept across edits: claims will point at a vehicle.
+    public string Id { get; init; } = "";
     public string Registration { get; init; } = "";
+    public DateOnly? RegistrationDate { get; init; }
+    public string? RegisteredOwner { get; init; }
+    public string? VehicleType { get; init; }
     public string? Make { get; init; }
     public string? Model { get; init; }
-    public bool HasModifications { get; init; }
+    public string? Fuel { get; init; }
+    public decimal? Value { get; init; }
+    public int? AnnualMileage { get; init; }
+    public int? CurrentMileage { get; init; }
+
+    // null = none
+    public string? SecurityDevice { get; init; }
+    public string? Modifications { get; init; }
+
+    public bool TrackingFitted { get; init; }
+    public bool GaragedOvernight { get; init; }
+    public bool LeftHandDrive { get; init; }
+    public bool TrailerAttached { get; init; }
+    public bool HazardousGoods { get; init; }
+    public bool CarriesSignage { get; init; }
+
+    public string? Notes { get; init; }
+
+    // Cover on this policy: on a fleet, vehicles come on and off cover.
     public DateOnly? StartDate { get; init; }
     public DateOnly? EndDate { get; init; }
 }

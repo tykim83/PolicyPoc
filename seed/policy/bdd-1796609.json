@@ -107,10 +107,26 @@
   },
   "vehicles": [
     {
+      "id": "c4e9a8b2-5f1d-4e7a-8b3c-9d0e1f2a3b44",
       "registration": "MV21KLM",
+      "registrationDate": "2021-03-01",
+      "registeredOwner": null,
+      "vehicleType": "Car",
       "make": "Volkswagen",
       "model": "Golf",
-      "hasModifications": false,
+      "fuel": "Diesel",
+      "value": 16500,
+      "annualMileage": 8000,
+      "currentMileage": 23500,
+      "securityDevice": "Alarm and immobiliser",
+      "modifications": null,
+      "trackingFitted": false,
+      "garagedOvernight": true,
+      "leftHandDrive": false,
+      "trailerAttached": false,
+      "hazardousGoods": false,
+      "carriesSignage": false,
+      "notes": null,
       "startDate": "2026-03-14",
       "endDate": null
     }

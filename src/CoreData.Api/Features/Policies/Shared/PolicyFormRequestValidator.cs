@@ -55,9 +55,22 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
         });
 
         // Step 5 – vehicles
+        RuleFor(x => x.Vehicles).Must(v => AreUnique(v.Select(x => x.Id))).WithMessage("Two vehicles have the same id");
+        RuleFor(x => x.Vehicles).Must(NotOverlapOnCover).WithMessage("The same vehicle is on cover twice at the same time");
         RuleForEach(x => x.Vehicles).ChildRules(vehicle =>
         {
             vehicle.RuleFor(v => v.Registration).NotEmpty().MaximumLength(10).WithMessage("Registration is required");
+            vehicle.RuleFor(v => v.VehicleType).Must(BeOneOf(PolicyLookups.VehicleTypes)).When(v => v.VehicleType is not null).WithMessage("Select a vehicle type");
+            vehicle.RuleFor(v => v.Fuel).Must(BeOneOf(PolicyLookups.FuelTypes)).When(v => v.Fuel is not null).WithMessage("Select a fuel type");
+            vehicle.RuleFor(v => v.SecurityDevice).Must(BeOneOf(PolicyLookups.SecurityDevices)).When(v => v.SecurityDevice is not null).WithMessage("Select a security device");
+            vehicle.RuleFor(v => v.Value).GreaterThanOrEqualTo(0).When(v => v.Value is not null);
+            vehicle.RuleFor(v => v.AnnualMileage).GreaterThanOrEqualTo(0).When(v => v.AnnualMileage is not null);
+            vehicle.RuleFor(v => v.CurrentMileage).GreaterThanOrEqualTo(0).When(v => v.CurrentMileage is not null);
+            vehicle.RuleFor(v => v.RegisteredOwner).MaximumLength(100);
+            vehicle.RuleFor(v => v.Make).MaximumLength(50);
+            vehicle.RuleFor(v => v.Model).MaximumLength(50);
+            vehicle.RuleFor(v => v.Modifications).MaximumLength(2000);
+            vehicle.RuleFor(v => v.Notes).MaximumLength(2000);
             vehicle.RuleFor(v => v.EndDate)
                 .GreaterThanOrEqualTo(v => v.StartDate)
                 .When(v => v.EndDate is not null && v.StartDate is not null)
@@ -75,6 +88,22 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
     {
         var sent = ids.Where(id => !string.IsNullOrWhiteSpace(id)).ToList();
         return sent.Distinct().Count() == sent.Count;
+    }
+
+    // A registration can appear more than once (off cover, then back on), but not with overlapping cover dates.
+    // No start or end date counts as open-ended.
+    private static bool NotOverlapOnCover(IReadOnlyList<Vehicle> vehicles)
+    {
+        foreach (var sameVehicle in vehicles.GroupBy(v => PolicyLookups.NormalizeRegistration(v.Registration)))
+        {
+            var list = sameVehicle.ToList();
+            for (var i = 0; i < list.Count; i++)
+                for (var j = i + 1; j < list.Count; j++)
+                    if ((list[i].StartDate ?? DateOnly.MinValue) <= (list[j].EndDate ?? DateOnly.MaxValue) &&
+                        (list[j].StartDate ?? DateOnly.MinValue) <= (list[i].EndDate ?? DateOnly.MaxValue))
+                        return false;
+        }
+        return true;
     }
 
     private static bool NotHaveNegativeExcess(PolicyFormRequest form)

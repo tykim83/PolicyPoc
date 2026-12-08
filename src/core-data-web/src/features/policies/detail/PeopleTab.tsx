@@ -1,6 +1,5 @@
-import type { ReactNode } from 'react'
 import { formatAddress, formatDate, personName } from '../../../shared/format'
-import { Empty, KeyValues, Panel } from '../../../shared/ui/layout'
+import { Accordion, Empty, KeyValues, Panel } from '../../../shared/ui/layout'
 import { adaptations, labelOf } from '../policyLookups'
 import type { Excess, Person, PolicyDetail } from '../policyTypes'
 import { ExcessGrid } from './ExcessViews'
@@ -78,16 +77,5 @@ function PersonDetails({ person }: { person: Person }) {
         ]} />
       </details>
     </>
-  )
-}
-
-function Accordion({ title, tags, open, children }: { title: string | null; tags: string[]; open?: boolean; children: ReactNode }) {
-  return (
-    <details className="accordion" open={open}>
-      <summary>
-        {title || 'N/A'} {tags.map((t) => <span key={t} className="tag">{t}</span>)}
-      </summary>
-      <div className="accordion-body">{children}</div>
-    </details>
   )
 }

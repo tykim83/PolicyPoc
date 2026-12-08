@@ -54,10 +54,27 @@ export type Driver = Person & {
 }
 
 export type Vehicle = {
+  id: string
   registration: string
+  registrationDate: string | null
+  registeredOwner: string | null
+  vehicleType: string | null
   make: string | null
   model: string | null
-  hasModifications: boolean
+  fuel: string | null
+  value: number | null
+  annualMileage: number | null
+  currentMileage: number | null
+  securityDevice: string | null // null = none
+  modifications: string | null // null = none
+  trackingFitted: boolean
+  garagedOvernight: boolean
+  leftHandDrive: boolean
+  trailerAttached: boolean
+  hazardousGoods: boolean
+  carriesSignage: boolean
+  notes: string | null
+  // Cover on this policy
   startDate: string | null
   endDate: string | null
 }

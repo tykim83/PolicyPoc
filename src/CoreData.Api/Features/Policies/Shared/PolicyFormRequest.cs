@@ -57,7 +57,7 @@ public sealed record PolicyFormRequest
         Drivers = Drivers.Select(d => d with { Id = KeepOrNewId(d.Id) }).ToList(),
         AnyDriverUnnamed = AnyDriverUnnamed,
         Excess = Excess,
-        Vehicles = Vehicles.Select(v => v with { Registration = v.Registration.Replace(" ", "").ToUpperInvariant() }).ToList(),
+        Vehicles = Vehicles.Select(v => v with { Id = KeepOrNewId(v.Id), Registration = PolicyLookups.NormalizeRegistration(v.Registration) }).ToList(),
     };
 
     private static string KeepOrNewId(string? id) => string.IsNullOrWhiteSpace(id) ? Guid.NewGuid().ToString() : id;

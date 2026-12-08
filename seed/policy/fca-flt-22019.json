@@ -86,10 +86,26 @@
   },
   "vehicles": [
     {
+      "id": "7d1c2f0a-3b6e-4c41-9a57-2f1e8b6a0c11",
       "registration": "YK19ABC",
+      "registrationDate": "2019-06-12",
+      "registeredOwner": "Harbour Fleet Services Ltd",
+      "vehicleType": "Car",
       "make": "Fiat",
       "model": "500",
-      "hasModifications": false,
+      "fuel": "Petrol",
+      "value": 8500,
+      "annualMileage": 12000,
+      "currentMileage": 41000,
+      "securityDevice": "Immobiliser",
+      "modifications": null,
+      "trackingFitted": true,
+      "garagedOvernight": true,
+      "leftHandDrive": false,
+      "trailerAttached": false,
+      "hazardousGoods": false,
+      "carriesSignage": true,
+      "notes": null,
       "startDate": "2026-04-01",
       "endDate": null
     }

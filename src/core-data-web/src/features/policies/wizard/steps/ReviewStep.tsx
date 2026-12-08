@@ -73,7 +73,7 @@ export function ReviewStep() {
 
       <h3>Vehicles</h3>
       {d.vehicles.length ? (
-        <ul>{d.vehicles.map((v, i) => <li key={i}>{v.registration} – {v.make} {v.model}{v.hasModifications && ' (modified)'}</li>)}</ul>
+        <ul>{d.vehicles.map((v, i) => <li key={i}>{v.registration} – {v.make} {v.model}{v.vehicleType && ` (${v.vehicleType})`}{v.modifications && ' – modified'}</li>)}</ul>
       ) : <p className="muted">None</p>}
     </div>
   )

@@ -39,6 +39,7 @@ Unexpected errors are a 500 with a `traceId`.
 - At least one policyholder (person or organisation). The policyholder is never the client.
 - Currency must be one of the scheme's. Year of account is Fleet only.
 - Policy numbers are unique across all clients, case-insensitive.
+- A vehicle can come off cover and back on, but the same registration can't be on cover twice at the same time.
 - Client, scheme, insurer and brokers are stored as `{ id, name }`; the server looks the names up.
 - The client can't change on edit (it's the partition key).
 - Insurers/brokers can be created on the spot in the wizard. They are saved straight away.
@@ -49,7 +50,7 @@ Unexpected errors are a 500 with a `traceId`.
   reservation document (`partitionKey: "policy-numbers"`, id = the number). A second insert with the same id fails,
   even when two saves arrive together.
 - **Concurrent edits**: last save wins for now (see ETag below).
-- **Person ids**: policyholders and drivers keep their id across edits; new ones get a GUID.
+- **Ids inside a policy**: policyholders, drivers and vehicles keep their id across edits; new ones get a GUID.
 - **Audit**: `createdAt` / `updatedAt` on policies and entities.
 
 ## Layout

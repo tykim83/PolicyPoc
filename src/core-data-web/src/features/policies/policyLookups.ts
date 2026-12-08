@@ -5,6 +5,9 @@ export const policyTypes = ['Fleet', 'Private']
 export const classesOfBusiness = ['Motor', 'Motor Fleet', 'Commercial Motor']
 export const subClassesOfBusiness = ['Private Car', 'Commercial Vehicle', 'Fleet', 'Motor Trade', 'Taxi / Private Hire']
 export const titles = ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr', 'Mx']
+export const vehicleTypes = ['Car', 'Van', 'Pickup', 'Minibus', 'HGV', 'Motorcycle', 'Other']
+export const fuelTypes = ['Petrol', 'Diesel', 'Hybrid', 'Electric', 'Other']
+export const securityDevices = ['Immobiliser', 'Alarm', 'Alarm and immobiliser', 'Steering lock']
 
 export const coverTypes = [
   { value: 'FullyComprehensive', label: 'Fully Comprehensive' },
