@@ -2,7 +2,7 @@ import { useAtom } from 'jotai'
 import { useEffect, useState } from 'react'
 import { SelectField, TextField } from '../../../shared/ui/fields'
 import { filtersAtom } from '../policyAtoms'
-import { classesOfBusiness, policyTypes } from '../policyLookups'
+import { classesOfBusiness, policyTypes } from '../../../shared/constants/picklists'
 
 export function PolicyFilters() {
   const [filters, setFilters] = useAtom(filtersAtom)

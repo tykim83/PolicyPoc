@@ -1,12 +1,18 @@
-import type { ExcessCategory } from './policyTypes'
+// Every value list a user picks from, in one place: same values the API's Picklists accepts.
+// In code for now; they will come from the database (Metadata area) later, and then only this file changes.
 
-// Same values the API validators accept. Will come from the Metadata area later.
+// Policy
 export const policyTypes = ['Fleet', 'Private']
+export const coverTypes = [
+  { value: 'FullyComprehensive', label: 'Fully Comprehensive' },
+  { value: 'ThirdPartyOnly', label: 'Third Party Only' },
+  { value: 'ThirdPartyFireAndTheft', label: 'Third Party Fire and Theft' },
+  { value: 'Multiple', label: 'Multiple' },
+]
 export const classesOfBusiness = ['Motor', 'Motor Fleet', 'Commercial Motor']
 export const subClassesOfBusiness = ['Private Car', 'Commercial Vehicle', 'Fleet', 'Motor Trade', 'Taxi / Private Hire']
-export const titles = ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr', 'Mx']
 export const jurisdictions = ['England & Wales', 'Scotland', 'Northern Ireland', 'Republic of Ireland']
-export { regions } from '../../shared/types' // same list as an address region for now
+export const regions = ['UK', 'UK Branch', 'Ireland'] // policy and address region (same list for now)
 export const policyTriggerDates = ['Date of Incident', 'Instruction Date']
 export const vehicleUses = [
   'Social, domestic & pleasure',
@@ -20,31 +26,23 @@ export const vehicleUses = [
   'Courier / delivery',
   'Motor trade',
 ]
+
+// Vehicle
 export const vehicleTypes = ['Car', 'Van', 'Pickup', 'Minibus', 'HGV', 'Motorcycle', 'Other']
 export const fuelTypes = ['Petrol', 'Diesel', 'Hybrid', 'Electric', 'Other']
 export const securityDevices = ['Immobiliser', 'Alarm', 'Alarm and immobiliser', 'Steering lock']
 
-export const coverTypes = [
-  { value: 'FullyComprehensive', label: 'Fully Comprehensive' },
-  { value: 'ThirdPartyOnly', label: 'Third Party Only' },
-  { value: 'ThirdPartyFireAndTheft', label: 'Third Party Fire and Theft' },
-  { value: 'Multiple', label: 'Multiple' },
-]
+// Address
+export const addressLocationTypes = ['Billing', 'Correspondence', 'Instructing', 'Depot']
 
-export const adaptations = [
+// Person
+export const titles = ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr', 'Mx']
+export const vulnerabilityAdaptations = [
   { value: 'PreferredCommunicationMethod', label: 'Preferred Communication Method (e.g. Post)' },
   { value: 'PreferredCommunicationFormat', label: 'Preferred Communication Format (e.g. Large Font)' },
   { value: 'OtherRequirements', label: 'Other Requirement(s)' },
 ]
 
-export const excessCategories: { key: ExcessCategory; label: string }[] = [
-  { key: 'accidentalDamage', label: 'Accidental damage' },
-  { key: 'glassReplacement', label: 'Glass replacement' },
-  { key: 'glassRepair', label: 'Glass repair' },
-  { key: 'fireAndTheft', label: 'Fire and theft' },
-  { key: 'maliciousDamage', label: 'Malicious damage' },
-  { key: 'contents', label: 'Contents' },
-]
-
+// The label of a stored value, e.g. 'ThirdPartyOnly' -> 'Third Party Only'.
 export const labelOf = (list: { value: string; label: string }[], value: string | null | undefined) =>
   list.find((x) => x.value === value)?.label ?? value ?? ''

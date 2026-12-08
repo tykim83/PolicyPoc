@@ -18,7 +18,3 @@ export const emptyAddress = (): Address => ({
   id: '', locationType: '', region: '', startDate: '', endDate: '',
   line1: '', line2: '', line3: '', town: '', county: '', postcode: '', country: 'United Kingdom',
 })
-
-// Same values the API accepts. Region is the same list as the policy region for now.
-export const locationTypes = ['Billing', 'Correspondence', 'Instructing', 'Depot']
-export const regions = ['UK', 'UK Branch', 'Ireland']

@@ -1,4 +1,4 @@
-using CoreData.Api.Shared;
+using CoreData.Api.Shared.Model;
 
 namespace CoreData.Api.Features.Entities.Shared;
 
@@ -28,7 +28,7 @@ public sealed record EntityFormRequest
         Id = id,
         PartitionKey = id,
         EntityType = EntityType,
-        Name = IsPerson ? PersonNames.Join(Title, FirstName, MiddleName, LastName) : Name!.Trim(),
+        Name = IsPerson ? FullName() : Name!.Trim(),
         Title = IsPerson ? Title : null,
         FirstName = IsPerson ? FirstName?.Trim() : null,
         MiddleName = IsPerson ? MiddleName?.Trim() : null,
@@ -41,4 +41,8 @@ public sealed record EntityFormRequest
         Roles = Roles.Distinct().ToList(),
         Active = true,
     };
+
+    // "Mr John Smith"
+    private string FullName() =>
+        string.Join(' ', new[] { Title, FirstName, MiddleName, LastName }.Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p!.Trim()));
 }

@@ -1,10 +1,10 @@
+import { effectiveExcess, excessCategories, hasAnyValue } from '../../excess'
 import { useAtomValue } from 'jotai'
 import { formatDate, formatMoney, personName } from '../../../../shared/format'
 import { KeyValues } from '../../../../shared/ui/layout'
 import { clientTypeLabels } from '../../../clients/clientTypes'
 import { brokersAtom, captivesAtom, insurersAtom, reInsurersAtom } from '../../../entities/entityAtoms'
-import { effectiveExcess, hasAnyValue } from '../../excess'
-import { coverTypes, excessCategories, labelOf } from '../../policyLookups'
+import { coverTypes, labelOf } from '../../../../shared/constants/picklists'
 import { isInsurerClient } from '../policyDraft'
 import { useDraft, useDraftClient } from '../wizardAtoms'
 

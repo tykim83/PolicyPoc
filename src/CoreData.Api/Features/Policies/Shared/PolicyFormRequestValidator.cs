@@ -1,4 +1,5 @@
-using CoreData.Api.Shared;
+using CoreData.Api.Shared.Constants;
+using CoreData.Api.Shared.Model;
 using FluentValidation;
 
 namespace CoreData.Api.Features.Policies.Shared;
@@ -14,9 +15,9 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
         RuleFor(x => x.SchemeId).NotEmpty().WithMessage("Select a scheme");
 
         // Step 2 – policy details
-        RuleFor(x => x.PolicyType).Must(BeOneOf(PolicyLookups.PolicyTypes)).WithMessage("Select a policy type");
+        RuleFor(x => x.PolicyType).Must(BeOneOf(Picklists.PolicyTypes)).WithMessage("Select a policy type");
         RuleFor(x => x.PolicyNumber).NotEmpty().MaximumLength(50);
-        RuleFor(x => x.CoverType).Must(BeOneOf(PolicyLookups.CoverTypes)).WithMessage("Select a cover type");
+        RuleFor(x => x.CoverType).Must(BeOneOf(Picklists.CoverTypes)).WithMessage("Select a cover type");
         RuleFor(x => x.StartDate).NotNull().WithMessage("Start date is required");
         RuleFor(x => x.EndDate)
             .GreaterThanOrEqualTo(x => x.StartDate)
@@ -24,18 +25,18 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
             .WithMessage("End date must be after start date");
         RuleFor(x => x.CancelledDate).NotNull().When(x => x.Cancelled).WithMessage("Cancelled date is required");
         RuleFor(x => x.YearOfAccount).InclusiveBetween(2000, 2100).When(x => x.YearOfAccount is not null);
-        RuleFor(x => x.ClassOfBusiness).Must(BeOneOf(PolicyLookups.ClassesOfBusiness)).When(x => x.ClassOfBusiness is not null);
-        RuleFor(x => x.SubClassOfBusiness).Must(BeOneOf(PolicyLookups.SubClassesOfBusiness)).When(x => x.SubClassOfBusiness is not null);
+        RuleFor(x => x.ClassOfBusiness).Must(BeOneOf(Picklists.ClassesOfBusiness)).When(x => x.ClassOfBusiness is not null);
+        RuleFor(x => x.SubClassOfBusiness).Must(BeOneOf(Picklists.SubClassesOfBusiness)).When(x => x.SubClassOfBusiness is not null);
         RuleFor(x => x.Deductible).GreaterThanOrEqualTo(0).When(x => x.Deductible is not null);
 
         // From the policy event mapping: all optional for now.
         RuleFor(x => x.PolicyRef).MaximumLength(50);
         RuleFor(x => x.ContractName).MaximumLength(200);
         RuleFor(x => x.PolicyName).MaximumLength(200);
-        RuleFor(x => x.Jurisdiction).Must(BeOneOf(PolicyLookups.Jurisdictions)).When(x => x.Jurisdiction is not null).WithMessage("Select a jurisdiction");
-        RuleFor(x => x.Region).Must(BeOneOf(PolicyLookups.Regions)).When(x => x.Region is not null).WithMessage("Select a region");
-        RuleFor(x => x.PolicyTriggerDate).Must(BeOneOf(PolicyLookups.PolicyTriggerDates)).When(x => x.PolicyTriggerDate is not null).WithMessage("Select a policy trigger date");
-        RuleFor(x => x.VehicleUse).Must(BeOneOf(PolicyLookups.VehicleUses)).When(x => x.VehicleUse is not null).WithMessage("Select a vehicle use");
+        RuleFor(x => x.Jurisdiction).Must(BeOneOf(Picklists.Jurisdictions)).When(x => x.Jurisdiction is not null).WithMessage("Select a jurisdiction");
+        RuleFor(x => x.Region).Must(BeOneOf(Picklists.Regions)).When(x => x.Region is not null).WithMessage("Select a region");
+        RuleFor(x => x.PolicyTriggerDate).Must(BeOneOf(Picklists.PolicyTriggerDates)).When(x => x.PolicyTriggerDate is not null).WithMessage("Select a policy trigger date");
+        RuleFor(x => x.VehicleUse).Must(BeOneOf(Picklists.VehicleUses)).When(x => x.VehicleUse is not null).WithMessage("Select a vehicle use");
         RuleFor(x => x.Aggregate).GreaterThanOrEqualTo(0).When(x => x.Aggregate is not null);
         RuleFor(x => x.ImprestTransactionLimit).GreaterThanOrEqualTo(0).When(x => x.ImprestTransactionLimit is not null);
         RuleFor(x => x.NonRankingExcess).GreaterThanOrEqualTo(0).When(x => x.NonRankingExcess is not null);
@@ -64,7 +65,7 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
                 .When(d => d.EndDate is not null && d.StartDate is not null)
                 .WithMessage("Date cover ended must be after date cover started");
             driver.RuleFor(d => d.Vulnerability).SetValidator(new VulnerabilityValidator()!).When(d => d.Vulnerability is not null);
-            driver.RuleFor(d => d.Addresses).Must(Address.HaveUniqueIds).WithMessage("Two addresses have the same id");
+            driver.RuleFor(d => d.Addresses).Must(a => Ids.AreUnique(a.Select(x => x.Id))).WithMessage("Two addresses have the same id");
             driver.RuleForEach(d => d.Addresses).SetValidator(new AddressValidator());
         });
 
@@ -74,9 +75,9 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
         RuleForEach(x => x.Vehicles).ChildRules(vehicle =>
         {
             vehicle.RuleFor(v => v.Registration).NotEmpty().MaximumLength(10).WithMessage("Registration is required");
-            vehicle.RuleFor(v => v.VehicleType).Must(BeOneOf(PolicyLookups.VehicleTypes)).When(v => v.VehicleType is not null).WithMessage("Select a vehicle type");
-            vehicle.RuleFor(v => v.Fuel).Must(BeOneOf(PolicyLookups.FuelTypes)).When(v => v.Fuel is not null).WithMessage("Select a fuel type");
-            vehicle.RuleFor(v => v.SecurityDevice).Must(BeOneOf(PolicyLookups.SecurityDevices)).When(v => v.SecurityDevice is not null).WithMessage("Select a security device");
+            vehicle.RuleFor(v => v.VehicleType).Must(BeOneOf(Picklists.VehicleTypes)).When(v => v.VehicleType is not null).WithMessage("Select a vehicle type");
+            vehicle.RuleFor(v => v.Fuel).Must(BeOneOf(Picklists.FuelTypes)).When(v => v.Fuel is not null).WithMessage("Select a fuel type");
+            vehicle.RuleFor(v => v.SecurityDevice).Must(BeOneOf(Picklists.SecurityDevices)).When(v => v.SecurityDevice is not null).WithMessage("Select a security device");
             vehicle.RuleFor(v => v.Value).GreaterThanOrEqualTo(0).When(v => v.Value is not null);
             vehicle.RuleFor(v => v.AnnualMileage).GreaterThanOrEqualTo(0).When(v => v.AnnualMileage is not null);
             vehicle.RuleFor(v => v.CurrentMileage).GreaterThanOrEqualTo(0).When(v => v.CurrentMileage is not null);
@@ -101,7 +102,7 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
     // No start or end date counts as open-ended.
     private static bool NotOverlapOnCover(IReadOnlyList<Vehicle> vehicles)
     {
-        foreach (var sameVehicle in vehicles.GroupBy(v => PolicyLookups.NormalizeRegistration(v.Registration)))
+        foreach (var sameVehicle in vehicles.GroupBy(v => PolicyRules.NormalizeRegistration(v.Registration)))
         {
             var list = sameVehicle.ToList();
             for (var i = 0; i < list.Count; i++)

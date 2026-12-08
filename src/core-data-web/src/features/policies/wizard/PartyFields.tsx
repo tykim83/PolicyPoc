@@ -1,6 +1,6 @@
 import { AddressListFields } from '../../../shared/ui/AddressFields'
 import { Checkbox, SelectField, TextField } from '../../../shared/ui/fields'
-import { adaptations, titles } from '../policyLookups'
+import { vulnerabilityAdaptations, titles } from '../../../shared/constants/picklists'
 import type { Person } from '../policyTypes'
 
 // Person fields: used for person policyholders (the entity) and named drivers.
@@ -32,7 +32,7 @@ export function PersonFields<T extends Person>({ value, onChange }: { value: T; 
               label="Adaptations"
               value={value.vulnerability.adaptation}
               onChange={(adaptation) => set({ vulnerability: { ...value.vulnerability!, adaptation } })}
-              options={adaptations}
+              options={vulnerabilityAdaptations}
             />
             {value.vulnerability.adaptation === 'OtherRequirements' && (
               <TextField

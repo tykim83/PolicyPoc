@@ -3,7 +3,7 @@ import { formatDateTime } from '../../../shared/format'
 import { KeyValues, Panel } from '../../../shared/ui/layout'
 import { clientsAtom } from '../../clients/clientAtoms'
 import { clientTypeLabels } from '../../clients/clientTypes'
-import { coverTypes, labelOf } from '../policyLookups'
+import { coverTypes, labelOf } from '../../../shared/constants/picklists'
 import type { PolicyDetail } from '../policyTypes'
 
 const yesNo = (value: boolean) => (value ? 'Yes' : 'No')

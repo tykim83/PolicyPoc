@@ -102,6 +102,9 @@ New feature: add `Features/<Area>/<Feature>/`, register it in `<Area>Features.cs
 - **Paging**: lists return everything. Add `pageSize` + Cosmos continuation token.
 - **Search**: only matches the policy number. The wizard loads every policyholder into one dropdown: needs a search endpoint.
 - **Entity edits**: changing a policyholder changes it on all its policies, last save wins (same as policies, see ETag).
+- **Vehicles and drivers inside the policy**: fine for ~100 vehicles (a Cosmos document is max 2 MB, each save rewrites it).
+  For bigger fleets: one document per vehicle in the policy container (same partition, saved with the policy in a
+  TransactionalBatch), vehicle endpoints with paging, CSV import. Drivers: make them entities like policyholders.
 - **Cross-partition reads**: get/update policy by id query across clients. Fine now; at scale route by client
   or keep an id → client lookup.
 

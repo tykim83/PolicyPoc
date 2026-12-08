@@ -1,5 +1,5 @@
 using CoreData.Api.Features.Entities.Shared;
-using CoreData.Api.Shared;
+using CoreData.Api.Shared.Model;
 
 namespace CoreData.Api.Features.Entities.UpdateEntity;
 

@@ -1,6 +1,5 @@
+import { effectiveExcess, excessCategories } from '../excess'
 import { formatMoney } from '../../../shared/format'
-import { effectiveExcess } from '../excess'
-import { excessCategories } from '../policyLookups'
 import type { Excess, ExcessAmount } from '../policyTypes'
 
 // Table of the 6 categories × compulsory / voluntary, with the calculated total.

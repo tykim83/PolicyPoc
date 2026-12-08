@@ -2,7 +2,7 @@ import { currencySymbol } from '../../../../shared/format'
 import { NumberField, SelectField, TextField, YesNoField } from '../../../../shared/ui/fields'
 import { Info } from '../../../../shared/ui/layout'
 import { clientTypeLabels } from '../../../clients/clientTypes'
-import { classesOfBusiness, coverTypes, jurisdictions, policyTriggerDates, policyTypes, regions, subClassesOfBusiness, vehicleUses } from '../../policyLookups'
+import { classesOfBusiness, coverTypes, jurisdictions, policyTriggerDates, policyTypes, regions, subClassesOfBusiness, vehicleUses } from '../../../../shared/constants/picklists'
 import { yearsOfAccount } from '../policyDraft'
 import { useDraft, useDraftClient } from '../wizardAtoms'
 

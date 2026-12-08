@@ -1,4 +1,5 @@
-using CoreData.Api.Shared;
+using CoreData.Api.Shared.Constants;
+using CoreData.Api.Shared.Model;
 using FluentValidation;
 
 namespace CoreData.Api.Features.Entities.Shared;
@@ -13,13 +14,13 @@ public sealed class EntityFormRequestValidator : AbstractValidator<EntityFormReq
         RuleFor(x => x.LastName).NotEmpty().When(x => x.IsPerson).WithMessage("Last name is required").MaximumLength(100);
         RuleFor(x => x.FirstName).MaximumLength(100);
         RuleFor(x => x.MiddleName).MaximumLength(100);
-        RuleFor(x => x.Title).Must(t => PersonNames.Titles.Contains(t)).When(x => x.Title is not null).WithMessage("Select a title");
+        RuleFor(x => x.Title).Must(t => Picklists.Titles.Contains(t)).When(x => x.Title is not null).WithMessage("Select a title");
         RuleFor(x => x.Vulnerability).SetValidator(new VulnerabilityValidator()!).When(x => x.Vulnerability is not null);
 
         RuleFor(x => x.Email).MaximumLength(200);
         RuleFor(x => x.Phone).MaximumLength(30);
 
-        RuleFor(x => x.Addresses).Must(Address.HaveUniqueIds).WithMessage("Two addresses have the same id");
+        RuleFor(x => x.Addresses).Must(a => Ids.AreUnique(a.Select(x => x.Id))).WithMessage("Two addresses have the same id");
         RuleForEach(x => x.Addresses).SetValidator(new AddressValidator());
 
         RuleFor(x => x.Roles).NotEmpty().WithMessage("Give the entity at least one role");

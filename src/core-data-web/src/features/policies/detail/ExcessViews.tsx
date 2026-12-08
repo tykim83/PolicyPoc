@@ -1,6 +1,5 @@
+import { effectiveExcess, excessCategories, type EffectivePart } from '../excess'
 import { formatMoney } from '../../../shared/format'
-import { effectiveExcess, type EffectivePart } from '../excess'
-import { excessCategories } from '../policyLookups'
 import type { Excess } from '../policyTypes'
 
 // Table: category, compulsory, voluntary, total. Overridden values are tagged.

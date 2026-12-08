@@ -1,5 +1,6 @@
 import { removeAt, replaceAt } from '../lists'
-import { emptyAddress, locationTypes, regions, type Address } from '../types'
+import { addressLocationTypes, regions } from '../constants/picklists'
+import { emptyAddress, type Address } from '../types'
 import { SelectField, TextField } from './fields'
 
 // Edit a list of addresses (entered manually: the mockup's postcode lookup is fake, so it is left out).
@@ -27,7 +28,7 @@ function AddressFields({ value, onChange }: { value: Address; onChange: (value: 
 
   return (
     <div className="grid three">
-      <SelectField label="Location type" value={value.locationType} onChange={(locationType) => set({ locationType })} options={locationTypes} />
+      <SelectField label="Location type" value={value.locationType} onChange={(locationType) => set({ locationType })} options={addressLocationTypes} />
       <SelectField label="Region" value={value.region} onChange={(region) => set({ region })} options={regions} />
       <div className="pair even">
         <TextField label="Start date" type="date" value={value.startDate} onChange={(startDate) => set({ startDate })} />

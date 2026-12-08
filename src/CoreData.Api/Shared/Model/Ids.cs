@@ -1,4 +1,4 @@
-namespace CoreData.Api.Shared;
+namespace CoreData.Api.Shared.Model;
 
 // Ids of things inside a document (addresses, drivers, vehicles):
 // new ones come without an id and get a GUID, existing ones keep theirs.

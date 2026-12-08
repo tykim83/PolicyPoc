@@ -1,6 +1,6 @@
 using CoreData.Api.Features.Entities.Shared;
-using CoreData.Api.Shared;
 using CoreData.Api.Shared.Cosmos;
+using CoreData.Api.Shared;
 using Microsoft.Azure.Cosmos;
 
 namespace CoreData.Api.Features.Entities.UpdateEntity;

@@ -1,4 +1,3 @@
-using CoreData.Api.Shared;
 using CoreData.Api.Shared.Cosmos;
 
 namespace CoreData.Api.Features.Entities.Shared;

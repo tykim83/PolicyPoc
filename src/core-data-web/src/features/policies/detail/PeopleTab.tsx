@@ -1,7 +1,7 @@
 import { formatDate, personName } from '../../../shared/format'
 import { AddressesView } from '../../../shared/ui/AddressViews'
 import { Accordion, Empty, KeyValues, Panel } from '../../../shared/ui/layout'
-import { adaptations, labelOf } from '../policyLookups'
+import { vulnerabilityAdaptations, labelOf } from '../../../shared/constants/picklists'
 import type { Excess, Person, PolicyDetail } from '../policyTypes'
 import { ExcessGrid } from './ExcessViews'
 
@@ -76,7 +76,7 @@ function PersonDetails({ person }: { person: Person }) {
           ['Contact number', person.phone],
           ['Vulnerable customer', vulnerability ? 'Yes' : 'No'],
           ...(vulnerability
-            ? [['Adaptation', vulnerability.adaptation === 'OtherRequirements' ? vulnerability.other : labelOf(adaptations, vulnerability.adaptation)] as [string, string | null]]
+            ? [['Adaptation', vulnerability.adaptation === 'OtherRequirements' ? vulnerability.other : labelOf(vulnerabilityAdaptations, vulnerability.adaptation)] as [string, string | null]]
             : []),
         ]} />
       </details>

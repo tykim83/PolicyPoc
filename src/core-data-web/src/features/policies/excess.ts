@@ -1,5 +1,13 @@
-import { excessCategories } from './policyLookups'
 import type { Excess, ExcessCategory } from './policyTypes'
+
+export const excessCategories: { key: ExcessCategory; label: string }[] = [
+  { key: 'accidentalDamage', label: 'Accidental damage' },
+  { key: 'glassReplacement', label: 'Glass replacement' },
+  { key: 'glassRepair', label: 'Glass repair' },
+  { key: 'fireAndTheft', label: 'Fire and theft' },
+  { key: 'maliciousDamage', label: 'Malicious damage' },
+  { key: 'contents', label: 'Contents' },
+]
 
 export type EffectivePart = { value: number | null; overridden: boolean }
 export type EffectiveExcess = { compulsory: EffectivePart; voluntary: EffectivePart; total: number | null; overridden: boolean }

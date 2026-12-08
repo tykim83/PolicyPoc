@@ -41,7 +41,7 @@ public sealed class PolicyReferenceResolver(CosmosContainers cosmos)
             errors.Add(new("currency", $"Currency must be one of the scheme's: {string.Join(", ", scheme.Currencies)}"));
 
         // When the client is an insurer, it is the insurer; otherwise an insurer is picked.
-        var clientIsInsurer = client.ClientType == PolicyLookups.InsurerClientType;
+        var clientIsInsurer = client.ClientType == PolicyRules.InsurerClientType;
 
         EntityRef? insurer = null;
         if (clientIsInsurer && form.InsurerId is not null)

@@ -1,4 +1,4 @@
-using CoreData.Api.Shared;
+using CoreData.Api.Shared.Model;
 
 namespace CoreData.Api.Features.Policies.Shared;
 

@@ -1,4 +1,4 @@
-using CoreData.Api.Shared;
+using CoreData.Api.Shared.Model;
 
 namespace CoreData.Api.Features.Policies.Shared;
 
@@ -64,7 +64,7 @@ public sealed record PolicyFormRequest
         EndDate = EndDate,
         Cancelled = Cancelled,
         CancelledDate = Cancelled ? CancelledDate : null,
-        YearOfAccount = PolicyType == PolicyLookups.Fleet ? YearOfAccount : null,
+        YearOfAccount = PolicyType == PolicyRules.Fleet ? YearOfAccount : null,
         ClassOfBusiness = ClassOfBusiness,
         SubClassOfBusiness = SubClassOfBusiness,
         TypeOfInsurer = refs.ClientType,
@@ -96,6 +96,6 @@ public sealed record PolicyFormRequest
         Drivers = Drivers.Select(d => d with { Id = Ids.KeepOrNew(d.Id), Addresses = Address.WithIds(d.Addresses) }).ToList(),
         AnyDriverUnnamed = AnyDriverUnnamed,
         Excess = Excess,
-        Vehicles = Vehicles.Select(v => v with { Id = Ids.KeepOrNew(v.Id), Registration = PolicyLookups.NormalizeRegistration(v.Registration) }).ToList(),
+        Vehicles = Vehicles.Select(v => v with { Id = Ids.KeepOrNew(v.Id), Registration = PolicyRules.NormalizeRegistration(v.Registration) }).ToList(),
     };
 }

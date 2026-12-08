@@ -1,6 +1,6 @@
 import { NumberField, SelectField, TextField, YesNoField } from '../../../../shared/ui/fields'
 import { removeAt, replaceAt } from '../../../../shared/lists'
-import { fuelTypes, securityDevices, vehicleTypes } from '../../policyLookups'
+import { fuelTypes, securityDevices, vehicleTypes } from '../../../../shared/constants/picklists'
 import type { Vehicle } from '../../policyTypes'
 import { newVehicle } from '../policyDraft'
 import { useDraft } from '../wizardAtoms'
