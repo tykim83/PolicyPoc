@@ -5,11 +5,10 @@ import { openEditWizardAtom } from '../wizard/wizardAtoms'
 import { DetailsTab } from './DetailsTab'
 import { ExcessTab } from './ExcessTab'
 import { PeopleTab } from './PeopleTab'
-import { SchemesTab } from './SchemesTab'
 import { VehiclesTab } from './VehiclesTab'
 import { Empty, Panel } from '../../../shared/ui/layout'
 
-const tabs = ['Policy Details', 'Policy Excesses', 'Policyholder(s)/Drivers', 'Vehicles', 'Documents', 'Linked Scheme(s)'] as const
+const tabs = ['Policy Details', 'Policy Excesses', 'Policyholder(s)/Drivers', 'Vehicles', 'Documents'] as const
 
 // Full page for one policy, like the mockup: breadcrumbs, header, ⋮ menu and tabs.
 export function PolicyDetailPage() {
@@ -65,7 +64,6 @@ export function PolicyDetailPage() {
           <Empty>No documents uploaded<br /><br /><button className="btn" disabled>Upload document</button></Empty>
         </Panel>
       )}
-      {tab === 'Linked Scheme(s)' && <SchemesTab policy={policy} />}
     </>
   )
 }
