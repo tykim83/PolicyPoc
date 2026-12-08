@@ -34,14 +34,67 @@ Everything is under `/api/v1`. A breaking change gets a new `v2/...` route in it
 All errors are ProblemDetails. Validation errors name the field: `{ "errors": { "drivers[0].lastName": [...] } }`.
 Unexpected errors are a 500 with a `traceId`.
 
+## Data
+
+Three Cosmos containers. A policy links to the others by id and keeps a copy of their names, so lists read one container.
+
+```mermaid
+classDiagram
+    direction LR
+    class client {
+        pk: id
+        id, name, clientType
+        schemes: id, name, currencies
+    }
+    class policy {
+        pk: clientId
+        policyNumber, type, dates, financials
+        client, scheme: id + name
+        insurer, reInsurer, captive, brokers: entityId + name
+        policyholders: entityId, name, isLead, addressIds, excessOverride
+        drivers: person, addresses, excessOverride
+        vehicles, excess
+    }
+    class entity {
+        pk: id
+        Person or Organisation
+        name, phone, email, vulnerability
+        roles: Insurer, Broker, ReInsurer, Captive, Policyholder
+        addresses: id, locationType, region, start, end, lines
+    }
+    policy --> client : clientId
+    policy --> entity : insurer, brokers... entityId
+    policy --> entity : policyholders entityId + addressIds
+```
+
+Saving a policy (create and edit take the same body):
+
+```mermaid
+sequenceDiagram
+    participant W as Wizard
+    participant F as Func
+    participant H as Handler
+    participant C as Cosmos
+    W->>F: POST /policies or PUT /policies/id
+    F->>F: read body, validate (400)
+    F->>H: HandleAsync(form)
+    H->>C: client, insurer, re-insurer, captive, brokers (point reads)
+    H->>C: policyholders (ReadMany, 1 call)
+    Note over H: role is Policyholder and addressIds are its own (400)
+    H->>C: policy number taken? (409)
+    H->>C: create or replace
+    H-->>F: Result
+    F-->>W: 201 or 200 with id, policyNumber
+```
+
+Opening a policy is two reads: the policy by id, then its policyholders in one call, merged with only the ticked addresses.
+
 ## Policy rules
 
 - Insurer client → it is the insurer. Any other client → pick an insurer.
 - At least one policyholder (person or organisation). The policyholder is never the client.
-- A policyholder is an entity (role `Policyholder`), so the same one can be on many policies. The policy stores
-  `{ entityId, name, isLead, addressIds, excessOverride }`: which of the entity's addresses apply to this policy, and the excess
-  (excess belongs to the policy, not the entity). Details, addresses and vulnerability live on the entity; the policy reads
-  them in one call (`ReadMany`, ~1 RU each). `name` is a copy for the list, refreshed when the policy is saved.
+- A policyholder is an entity, so one can be on many policies. The policy keeps which of its addresses apply and the excess:
+  excess belongs to the policy, not the entity. The `name` copy is refreshed when the policy is saved.
 - Everything with an address has a list of them (entities, named drivers): location type (Billing / Correspondence /
   Instructing / Depot), region, start and end date. Addresses keep their id across edits.
 - Currency must be one of the scheme's. Year of account is Fleet only.
