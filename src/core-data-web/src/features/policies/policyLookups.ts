@@ -5,6 +5,21 @@ export const policyTypes = ['Fleet', 'Private']
 export const classesOfBusiness = ['Motor', 'Motor Fleet', 'Commercial Motor']
 export const subClassesOfBusiness = ['Private Car', 'Commercial Vehicle', 'Fleet', 'Motor Trade', 'Taxi / Private Hire']
 export const titles = ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr', 'Mx']
+export const jurisdictions = ['England & Wales', 'Scotland', 'Northern Ireland', 'Republic of Ireland']
+export const regions = ['UK', 'UK Branch', 'Ireland']
+export const policyTriggerDates = ['Date of Incident', 'Instruction Date']
+export const vehicleUses = [
+  'Social, domestic & pleasure',
+  'Social, domestic, pleasure & commuting',
+  'Business use (class 1)',
+  'Business use (class 2)',
+  'Business use (class 3 / commercial travelling)',
+  'Carriage of own goods',
+  'Haulage / carriage of goods for hire and reward',
+  'Hire and reward (passengers / taxi)',
+  'Courier / delivery',
+  'Motor trade',
+]
 export const vehicleTypes = ['Car', 'Van', 'Pickup', 'Minibus', 'HGV', 'Motorcycle', 'Other']
 export const fuelTypes = ['Petrol', 'Diesel', 'Hybrid', 'Electric', 'Other']
 export const securityDevices = ['Immobiliser', 'Alarm', 'Alarm and immobiliser', 'Steering lock']

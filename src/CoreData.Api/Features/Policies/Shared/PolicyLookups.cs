@@ -9,6 +9,22 @@ public static class PolicyLookups
     public static readonly string[] SubClassesOfBusiness = ["Private Car", "Commercial Vehicle", "Fleet", "Motor Trade", "Taxi / Private Hire"];
     public static readonly string[] PolicyholderTypes = ["Person", "Organisation"];
     public static readonly string[] Titles = ["Mr", "Mrs", "Ms", "Miss", "Dr", "Mx"];
+    public static readonly string[] Jurisdictions = ["England & Wales", "Scotland", "Northern Ireland", "Republic of Ireland"];
+    public static readonly string[] Regions = ["UK", "UK Branch", "Ireland"];
+    public static readonly string[] PolicyTriggerDates = ["Date of Incident", "Instruction Date"];
+    public static readonly string[] VehicleUses =
+    [
+        "Social, domestic & pleasure",
+        "Social, domestic, pleasure & commuting",
+        "Business use (class 1)",
+        "Business use (class 2)",
+        "Business use (class 3 / commercial travelling)",
+        "Carriage of own goods",
+        "Haulage / carriage of goods for hire and reward",
+        "Hire and reward (passengers / taxi)",
+        "Courier / delivery",
+        "Motor trade",
+    ];
     public static readonly string[] VehicleTypes = ["Car", "Van", "Pickup", "Minibus", "HGV", "Motorcycle", "Other"];
     public static readonly string[] FuelTypes = ["Petrol", "Diesel", "Hybrid", "Electric", "Other"];
     public static readonly string[] SecurityDevices = ["Immobiliser", "Alarm", "Alarm and immobiliser", "Steering lock"];

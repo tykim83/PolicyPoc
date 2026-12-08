@@ -2,7 +2,7 @@ namespace CoreData.Api.Features.Policies.Shared;
 
 // What the user fills in on the Add/Edit policy wizard.
 // The request of both CreatePolicy and UpdatePolicy (POST and PUT /policies); Update gets the id from the route.
-// Names (client, scheme, insurer, brokers) are not sent: the server looks them up from the ids.
+// Names (client, scheme, insurer, re-insurer, captive, brokers) are not sent: the server looks them up from the ids.
 public sealed record PolicyFormRequest
 {
     public string ClientId { get; init; } = "";
@@ -21,7 +21,23 @@ public sealed record PolicyFormRequest
     public decimal? Deductible { get; init; }
     public string? Currency { get; init; }
 
+    public string? PolicyRef { get; init; }
+    public string? ContractName { get; init; }
+    public string? PolicyName { get; init; }
+    public string? Jurisdiction { get; init; }
+    public string? Region { get; init; }
+    public string? PolicyTriggerDate { get; init; }
+    public string? VehicleUse { get; init; }
+    public bool UninsuredLossRecovery { get; init; }
+    public decimal? Aggregate { get; init; }
+    public bool Imprest { get; init; }
+    public decimal? ImprestTransactionLimit { get; init; }
+    public bool AssociatedRefundAccount { get; init; }
+    public decimal? NonRankingExcess { get; init; }
+
     public string? InsurerId { get; init; }
+    public string? ReInsurerId { get; init; }
+    public string? CaptiveId { get; init; }
     public IReadOnlyList<string> BrokerIds { get; init; } = [];
 
     public IReadOnlyList<Policyholder> Policyholders { get; init; } = [];
@@ -51,7 +67,22 @@ public sealed record PolicyFormRequest
         TypeOfInsurer = refs.ClientType,
         Deductible = Deductible,
         Currency = Currency,
+        PolicyRef = PolicyRef?.Trim(),
+        ContractName = ContractName?.Trim(),
+        PolicyName = PolicyName?.Trim(),
+        Jurisdiction = Jurisdiction,
+        Region = Region,
+        PolicyTriggerDate = PolicyTriggerDate,
+        VehicleUse = VehicleUse,
+        UninsuredLossRecovery = UninsuredLossRecovery,
+        Aggregate = Aggregate,
+        Imprest = Imprest,
+        ImprestTransactionLimit = Imprest ? ImprestTransactionLimit : null,
+        AssociatedRefundAccount = AssociatedRefundAccount,
+        NonRankingExcess = AssociatedRefundAccount ? NonRankingExcess : null,
         Insurer = refs.Insurer,
+        ReInsurer = refs.ReInsurer,
+        Captive = refs.Captive,
         Brokers = refs.Brokers,
         Policyholders = Policyholders.Select((h, i) => h with { Id = KeepOrNewId(h.Id), IsLead = i == 0 }).ToList(),
         Drivers = Drivers.Select(d => d with { Id = KeepOrNewId(d.Id) }).ToList(),

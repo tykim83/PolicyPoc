@@ -100,7 +100,22 @@ export type PolicyDetail = {
   typeOfInsurer: string | null
   deductible: number | null
   currency: string | null
+  policyRef: string | null
+  contractName: string | null
+  policyName: string | null
+  jurisdiction: string | null
+  region: string | null
+  policyTriggerDate: string | null
+  vehicleUse: string | null
+  uninsuredLossRecovery: boolean
+  aggregate: number | null
+  imprest: boolean
+  imprestTransactionLimit: number | null // only when imprest
+  associatedRefundAccount: boolean
+  nonRankingExcess: number | null // only when associatedRefundAccount
   insurer: Ref<'entityId'> | null
+  reInsurer: Ref<'entityId'> | null
+  captive: Ref<'entityId'> | null
   brokers: Ref<'entityId'>[]
   policyholders: Policyholder[]
   drivers: Driver[]
@@ -127,7 +142,22 @@ export type PolicyForm = {
   subClassOfBusiness: string | null
   deductible: number | null
   currency: string | null
+  policyRef: string | null
+  contractName: string | null
+  policyName: string | null
+  jurisdiction: string | null
+  region: string | null
+  policyTriggerDate: string | null
+  vehicleUse: string | null
+  uninsuredLossRecovery: boolean
+  aggregate: number | null
+  imprest: boolean
+  imprestTransactionLimit: number | null // only when imprest
+  associatedRefundAccount: boolean
+  nonRankingExcess: number | null // only when associatedRefundAccount
   insurerId: string | null
+  reInsurerId: string | null
+  captiveId: string | null
   brokerIds: string[]
   policyholders: Policyholder[]
   drivers: Driver[]

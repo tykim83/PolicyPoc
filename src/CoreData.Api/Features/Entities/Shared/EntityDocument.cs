@@ -29,6 +29,8 @@ public static class EntityRoles
 {
     public const string Insurer = "Insurer";
     public const string Broker = "Broker";
+    public const string ReInsurer = "ReInsurer";
+    public const string Captive = "Captive";
 
-    public static readonly string[] All = [Insurer, Broker];
+    public static readonly string[] All = [Insurer, Broker, ReInsurer, Captive];
 }

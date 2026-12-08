@@ -4,7 +4,7 @@ import { EntityPicker } from '../../../entities/EntityPicker'
 import { isInsurerClient } from '../policyDraft'
 import { useDraft, useDraftClient } from '../wizardAtoms'
 
-// Insurer and brokers: pick from the Entity master list, or create a new one on the spot.
+// Insurer, re-insurer, captive and brokers: pick from the Entity master list, or create a new one on the spot.
 export function InvolvementsStep() {
   const { draft, update } = useDraft()
   const client = useDraftClient()
@@ -19,6 +19,16 @@ export function InvolvementsStep() {
           <EntityPicker role="Insurer" value={draft.insurerId} onChange={(insurerId) => update({ insurerId })} />
         </div>
       )}
+
+      <h3>Re-insurer <i className="hint">optional</i></h3>
+      <div className="card">
+        <EntityPicker role="ReInsurer" required={false} value={draft.reInsurerId} onChange={(reInsurerId) => update({ reInsurerId })} />
+      </div>
+
+      <h3>Captive <i className="hint">optional</i></h3>
+      <div className="card">
+        <EntityPicker role="Captive" required={false} value={draft.captiveId} onChange={(captiveId) => update({ captiveId })} />
+      </div>
 
       <h3>Brokers <i className="hint">optional · zero or more</i></h3>
       {draft.brokerIds.length === 0 && <p className="muted">No brokers.</p>}

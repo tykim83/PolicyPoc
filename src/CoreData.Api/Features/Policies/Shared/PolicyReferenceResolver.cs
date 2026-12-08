@@ -7,12 +7,14 @@ using FluentValidation.Results;
 
 namespace CoreData.Api.Features.Policies.Shared;
 
-// Client, scheme, insurer and brokers as they will be stored on the policy.
+// Client, scheme and the involved entities as they will be stored on the policy.
 public sealed record PolicyReferences(
     ClientRef Client,
     SchemeRef Scheme,
     string ClientType,
     EntityRef? Insurer,
+    EntityRef? ReInsurer,
+    EntityRef? Captive,
     IReadOnlyList<EntityRef> Brokers);
 
 // Checks the form against the other containers and builds the { id, name } references.
@@ -47,6 +49,9 @@ public sealed class PolicyReferenceResolver(CosmosContainers cosmos)
         else if (form.InsurerId is not null)
             insurer = await ReadEntityAsync(form.InsurerId, EntityRoles.Insurer, "insurerId", errors, ct);
 
+        var reInsurer = form.ReInsurerId is null ? null : await ReadEntityAsync(form.ReInsurerId, EntityRoles.ReInsurer, "reInsurerId", errors, ct);
+        var captive = form.CaptiveId is null ? null : await ReadEntityAsync(form.CaptiveId, EntityRoles.Captive, "captiveId", errors, ct);
+
         var brokers = new List<EntityRef>();
         for (var i = 0; i < form.BrokerIds.Count; i++)
         {
@@ -61,6 +66,8 @@ public sealed class PolicyReferenceResolver(CosmosContainers cosmos)
             new SchemeRef(scheme!.Id, scheme.Name),
             client.ClientType,
             insurer,
+            reInsurer,
+            captive,
             brokers);
 
         return (references, errors);

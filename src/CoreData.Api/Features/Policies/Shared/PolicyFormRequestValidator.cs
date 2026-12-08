@@ -27,6 +27,18 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
         RuleFor(x => x.SubClassOfBusiness).Must(BeOneOf(PolicyLookups.SubClassesOfBusiness)).When(x => x.SubClassOfBusiness is not null);
         RuleFor(x => x.Deductible).GreaterThanOrEqualTo(0).When(x => x.Deductible is not null);
 
+        // From the policy event mapping: all optional for now.
+        RuleFor(x => x.PolicyRef).MaximumLength(50);
+        RuleFor(x => x.ContractName).MaximumLength(200);
+        RuleFor(x => x.PolicyName).MaximumLength(200);
+        RuleFor(x => x.Jurisdiction).Must(BeOneOf(PolicyLookups.Jurisdictions)).When(x => x.Jurisdiction is not null).WithMessage("Select a jurisdiction");
+        RuleFor(x => x.Region).Must(BeOneOf(PolicyLookups.Regions)).When(x => x.Region is not null).WithMessage("Select a region");
+        RuleFor(x => x.PolicyTriggerDate).Must(BeOneOf(PolicyLookups.PolicyTriggerDates)).When(x => x.PolicyTriggerDate is not null).WithMessage("Select a policy trigger date");
+        RuleFor(x => x.VehicleUse).Must(BeOneOf(PolicyLookups.VehicleUses)).When(x => x.VehicleUse is not null).WithMessage("Select a vehicle use");
+        RuleFor(x => x.Aggregate).GreaterThanOrEqualTo(0).When(x => x.Aggregate is not null);
+        RuleFor(x => x.ImprestTransactionLimit).GreaterThanOrEqualTo(0).When(x => x.ImprestTransactionLimit is not null);
+        RuleFor(x => x.NonRankingExcess).GreaterThanOrEqualTo(0).When(x => x.NonRankingExcess is not null);
+
         // Step 3 – brokers
         RuleFor(x => x.BrokerIds).Must(ids => ids.Distinct().Count() == ids.Count).WithMessage("The same broker is added twice");
 

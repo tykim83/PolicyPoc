@@ -24,9 +24,30 @@
   "typeOfInsurer": "NonInsurer",
   "deductible": 1000,
   "currency": "GBP",
+  "policyRef": "FCA-2026-FLT",
+  "contractName": "FCA Fleet Programme 2026",
+  "policyName": "FCA UK Fleet",
+  "jurisdiction": "England & Wales",
+  "region": "UK Branch",
+  "policyTriggerDate": "Date of Incident",
+  "vehicleUse": "Business use (class 1)",
+  "uninsuredLossRecovery": true,
+  "aggregate": 250000,
+  "imprest": true,
+  "imprestTransactionLimit": 5000,
+  "associatedRefundAccount": true,
+  "nonRankingExcess": 250,
   "insurer": {
     "entityId": "702f5bcb-8cbb-52d8-a73b-2b2cabbfed7f",
     "name": "AXA Insurance UK plc"
+  },
+  "reInsurer": {
+    "entityId": "b6f2c8d1-7e3a-4f59-a0c4-1d2e3f4a5b61",
+    "name": "Swiss Re International SE (UK Branch)"
+  },
+  "captive": {
+    "entityId": "e8a4d2c6-9b1f-4a37-8c5e-2f3a4b5c6d72",
+    "name": "Northgate Captive Insurance PCC Ltd"
   },
   "brokers": [
     {
@@ -36,7 +57,7 @@
   ],
   "policyholders": [
     {
-      "id": "ph-1",
+      "id": "0f6c1a9e-2b3d-4c5e-8f7a-1b2c3d4e5f01",
       "isLead": true,
       "type": "Organisation",
       "name": "Harbour Fleet Services Ltd",
@@ -50,37 +71,186 @@
         "postcode": "BS1 6DZ",
         "country": "United Kingdom"
       },
+      "excessOverride": {
+        "accidentalDamage": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "glassReplacement": {
+          "compulsory": 250,
+          "voluntary": null
+        },
+        "glassRepair": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "fireAndTheft": {
+          "compulsory": 1500,
+          "voluntary": null
+        },
+        "maliciousDamage": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "contents": {
+          "compulsory": null,
+          "voluntary": null
+        }
+      }
+    },
+    {
+      "id": "0f6c1a9e-2b3d-4c5e-8f7a-1b2c3d4e5f02",
+      "isLead": false,
+      "type": "Person",
+      "name": null,
+      "title": "Mr",
+      "firstName": "David",
+      "middleName": null,
+      "lastName": "Clarke",
+      "dateOfBirth": "1975-11-03",
+      "email": "d.clarke@harbourfleet.example",
+      "phone": "0117 496 0400",
+      "address": {
+        "line1": "2 Temple Quay",
+        "line2": null,
+        "line3": null,
+        "town": "Bristol",
+        "county": null,
+        "postcode": "BS1 6DZ",
+        "country": "United Kingdom"
+      },
+      "vulnerability": null,
       "excessOverride": null
     }
   ],
-  "drivers": [],
+  "drivers": [
+    {
+      "id": "0f6c1a9e-2b3d-4c5e-8f7a-1b2c3d4e5f11",
+      "title": "Ms",
+      "firstName": "Sarah",
+      "middleName": null,
+      "lastName": "Patel",
+      "dateOfBirth": "1988-05-14",
+      "email": null,
+      "phone": "07700 900111",
+      "address": {
+        "line1": "14 Gloucester Road",
+        "line2": null,
+        "line3": null,
+        "town": "Bristol",
+        "county": null,
+        "postcode": "BS7 8AE",
+        "country": "United Kingdom"
+      },
+      "vulnerability": null,
+      "excessOverride": {
+        "accidentalDamage": {
+          "compulsory": 500,
+          "voluntary": 250
+        },
+        "glassReplacement": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "glassRepair": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "fireAndTheft": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "maliciousDamage": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "contents": {
+          "compulsory": null,
+          "voluntary": null
+        }
+      },
+      "startDate": "2026-04-01",
+      "endDate": null
+    },
+    {
+      "id": "0f6c1a9e-2b3d-4c5e-8f7a-1b2c3d4e5f12",
+      "title": "Mr",
+      "firstName": "Tom",
+      "middleName": null,
+      "lastName": "Hughes",
+      "dateOfBirth": "2001-09-30",
+      "email": null,
+      "phone": "07700 900222",
+      "address": {
+        "line1": "3 Mina Road",
+        "line2": null,
+        "line3": null,
+        "town": "Bristol",
+        "county": null,
+        "postcode": "BS2 9TA",
+        "country": "United Kingdom"
+      },
+      "vulnerability": {
+        "adaptation": "PreferredCommunicationFormat",
+        "other": null
+      },
+      "excessOverride": null,
+      "startDate": "2026-04-01",
+      "endDate": "2026-09-30"
+    }
+  ],
   "anyDriverUnnamed": {
     "enabled": true,
-    "excessOverride": null
+    "excessOverride": {
+      "accidentalDamage": {
+        "compulsory": 2500,
+        "voluntary": null
+      },
+      "glassReplacement": {
+        "compulsory": null,
+        "voluntary": null
+      },
+      "glassRepair": {
+        "compulsory": null,
+        "voluntary": null
+      },
+      "fireAndTheft": {
+        "compulsory": null,
+        "voluntary": null
+      },
+      "maliciousDamage": {
+        "compulsory": null,
+        "voluntary": null
+      },
+      "contents": {
+        "compulsory": null,
+        "voluntary": null
+      }
+    }
   },
   "excess": {
     "accidentalDamage": {
       "compulsory": 1000,
-      "voluntary": null
+      "voluntary": 250
     },
     "glassReplacement": {
-      "compulsory": null,
+      "compulsory": 150,
       "voluntary": null
     },
     "glassRepair": {
-      "compulsory": null,
+      "compulsory": 50,
       "voluntary": null
     },
     "fireAndTheft": {
-      "compulsory": null,
+      "compulsory": 1000,
       "voluntary": null
     },
     "maliciousDamage": {
-      "compulsory": null,
+      "compulsory": 500,
       "voluntary": null
     },
     "contents": {
-      "compulsory": null,
+      "compulsory": 100,
       "voluntary": null
     }
   },
@@ -107,6 +277,78 @@
       "carriesSignage": true,
       "notes": null,
       "startDate": "2026-04-01",
+      "endDate": null
+    },
+    {
+      "id": "7d1c2f0a-3b6e-4c41-9a57-2f1e8b6a0c12",
+      "registration": "LB70XWD",
+      "registrationDate": "2020-09-15",
+      "registeredOwner": "Harbour Fleet Services Ltd",
+      "vehicleType": "Van",
+      "make": "Ford",
+      "model": "Transit Custom",
+      "fuel": "Diesel",
+      "value": 25000,
+      "annualMileage": 20000,
+      "currentMileage": 61000,
+      "securityDevice": "Alarm and immobiliser",
+      "modifications": "Roof rack and internal racking",
+      "trackingFitted": true,
+      "garagedOvernight": false,
+      "leftHandDrive": false,
+      "trailerAttached": false,
+      "hazardousGoods": false,
+      "carriesSignage": true,
+      "notes": "Livery on both sides",
+      "startDate": "2026-04-01",
+      "endDate": null
+    },
+    {
+      "id": "7d1c2f0a-3b6e-4c41-9a57-2f1e8b6a0c13",
+      "registration": "WR18PKT",
+      "registrationDate": "2018-03-01",
+      "registeredOwner": "Harbour Fleet Services Ltd",
+      "vehicleType": "Car",
+      "make": "Skoda",
+      "model": "Octavia Estate",
+      "fuel": "Diesel",
+      "value": 9000,
+      "annualMileage": 15000,
+      "currentMileage": 88000,
+      "securityDevice": "Immobiliser",
+      "modifications": null,
+      "trackingFitted": false,
+      "garagedOvernight": false,
+      "leftHandDrive": false,
+      "trailerAttached": false,
+      "hazardousGoods": false,
+      "carriesSignage": false,
+      "notes": "Off the road for repairs Aug–Sep",
+      "startDate": "2026-04-01",
+      "endDate": "2026-07-31"
+    },
+    {
+      "id": "7d1c2f0a-3b6e-4c41-9a57-2f1e8b6a0c14",
+      "registration": "WR18PKT",
+      "registrationDate": "2018-03-01",
+      "registeredOwner": "Harbour Fleet Services Ltd",
+      "vehicleType": "Car",
+      "make": "Skoda",
+      "model": "Octavia Estate",
+      "fuel": "Diesel",
+      "value": 8500,
+      "annualMileage": 15000,
+      "currentMileage": 90500,
+      "securityDevice": "Immobiliser",
+      "modifications": null,
+      "trackingFitted": false,
+      "garagedOvernight": false,
+      "leftHandDrive": false,
+      "trailerAttached": false,
+      "hazardousGoods": false,
+      "carriesSignage": false,
+      "notes": "Back on cover after repairs",
+      "startDate": "2026-10-01",
       "endDate": null
     }
   ],

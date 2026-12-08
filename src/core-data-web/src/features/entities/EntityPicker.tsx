@@ -6,15 +6,16 @@ import { emptyAddress } from '../../shared/types'
 import { SelectField } from '../../shared/ui/fields'
 import { OrganisationFields } from '../../shared/ui/OrganisationFields'
 import { createEntity, type NewEntity } from './entityApi'
-import { brokersAtom, insurersAtom } from './entityAtoms'
-import type { EntityRole } from './entityTypes'
+import { brokersAtom, captivesAtom, insurersAtom, reInsurersAtom } from './entityAtoms'
+import { entityRoleLabels, type EntityRole } from './entityTypes'
 
-const listAtoms = { Insurer: insurersAtom, Broker: brokersAtom }
+const listAtoms = { Insurer: insurersAtom, Broker: brokersAtom, ReInsurer: reInsurersAtom, Captive: captivesAtom }
 
-// Pick an existing insurer/broker, or create a new one on the spot (POST /api/v1/entities).
+// Pick an existing entity (insurer, broker, re-insurer, captive), or create a new one on the spot (POST /api/v1/entities).
 // A created entity is saved straight away and selected.
-export function EntityPicker({ role, value, onChange, excludeIds = [] }: {
+export function EntityPicker({ role, value, onChange, excludeIds = [], required = true }: {
   role: EntityRole
+  required?: boolean
   value: string
   onChange: (id: string) => void
   excludeIds?: string[]
@@ -27,7 +28,7 @@ export function EntityPicker({ role, value, onChange, excludeIds = [] }: {
 
   const selected = entities.find((e) => e.id === value)
   const options = entities.filter((e) => e.id === value || !excludeIds.includes(e.id))
-  const label = role.toLowerCase()
+  const label = entityRoleLabels[role].toLowerCase()
 
   const save = async () => {
     if (!draft?.name.trim()) return setError('Organisation name is required')
@@ -68,8 +69,8 @@ export function EntityPicker({ role, value, onChange, excludeIds = [] }: {
     <>
       <div className="row picker">
         <SelectField
-          label={role}
-          required
+          label={entityRoleLabels[role]}
+          required={required}
           value={value}
           onChange={onChange}
           options={options.map((e) => ({ value: e.id, label: e.name }))}

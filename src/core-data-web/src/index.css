@@ -124,6 +124,7 @@ table.plain th, table.plain td { padding: 8px 10px; }
 .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 60px; margin: 0; }
 .kv dt { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .kv dd { margin: 0; }
+.kv + .kv { margin-top: 16px; } /* two lists in a row, e.g. cover dates then person details */
 .review .kv { grid-template-columns: repeat(3, 1fr); gap: 10px 24px; }
 
 /* Detail tabs */

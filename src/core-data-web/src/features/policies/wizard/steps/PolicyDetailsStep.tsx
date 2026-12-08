@@ -1,7 +1,7 @@
 import { NumberField, SelectField, TextField, YesNoField } from '../../../../shared/ui/fields'
 import { Info } from '../../../../shared/ui/layout'
 import { clientTypeLabels } from '../../../clients/clientTypes'
-import { classesOfBusiness, coverTypes, policyTypes, subClassesOfBusiness } from '../../policyLookups'
+import { classesOfBusiness, coverTypes, jurisdictions, policyTriggerDates, policyTypes, regions, subClassesOfBusiness, vehicleUses } from '../../policyLookups'
 import { yearsOfAccount } from '../policyDraft'
 import { useDraft, useDraftClient } from '../wizardAtoms'
 
@@ -56,6 +56,32 @@ export function PolicyDetailsStep() {
         ) : (
           <TextField label="Currency" hint="from scheme" value={draft.currency} />
         )}
+        <TextField label="Policy reference" value={draft.policyRef} onChange={(policyRef) => update({ policyRef })} />
+        <TextField label="Contract name" value={draft.contractName} onChange={(contractName) => update({ contractName })} />
+        <TextField label="Policy name" value={draft.policyName} onChange={(policyName) => update({ policyName })} />
+      </div>
+
+      <h3>Claims handling</h3>
+      <div className="grid">
+        <SelectField label="Jurisdiction" value={draft.jurisdiction} onChange={(jurisdiction) => update({ jurisdiction })} options={jurisdictions} />
+        <SelectField label="Region" value={draft.region} onChange={(region) => update({ region })} options={regions} />
+        <SelectField label="Policy trigger date" value={draft.policyTriggerDate} onChange={(policyTriggerDate) => update({ policyTriggerDate })} options={policyTriggerDates} />
+        <SelectField label="Vehicle use" value={draft.vehicleUse} onChange={(vehicleUse) => update({ vehicleUse })} options={vehicleUses} />
+        <YesNoField label="Uninsured loss recovery" value={draft.uninsuredLossRecovery} onChange={(uninsuredLossRecovery) => update({ uninsuredLossRecovery })} />
+      </div>
+
+      <h3>Financial</h3>
+      <div className="grid">
+        <NumberField label="Aggregate" value={draft.aggregate} onChange={(aggregate) => update({ aggregate })} />
+        <div />
+        <YesNoField label="Imprest" value={draft.imprest} onChange={(imprest) => update({ imprest })} />
+        {draft.imprest ? (
+          <NumberField label="Imprest transaction limit" value={draft.imprestTransactionLimit} onChange={(imprestTransactionLimit) => update({ imprestTransactionLimit })} />
+        ) : <div />}
+        <YesNoField label="Associated refund account" value={draft.associatedRefundAccount} onChange={(associatedRefundAccount) => update({ associatedRefundAccount })} />
+        {draft.associatedRefundAccount ? (
+          <NumberField label="Non ranking excess" value={draft.nonRankingExcess} onChange={(nonRankingExcess) => update({ nonRankingExcess })} />
+        ) : <div />}
       </div>
     </>
   )

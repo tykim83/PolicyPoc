@@ -32,7 +32,24 @@ public sealed record PolicyDocument
     public decimal? Deductible { get; init; }
     public string? Currency { get; init; }
 
+    // From the policy event mapping. All optional for now; which are required comes with the events.
+    public string? PolicyRef { get; init; }
+    public string? ContractName { get; init; }
+    public string? PolicyName { get; init; }
+    public string? Jurisdiction { get; init; }
+    public string? Region { get; init; }
+    public string? PolicyTriggerDate { get; init; }
+    public string? VehicleUse { get; init; }
+    public bool UninsuredLossRecovery { get; init; }
+    public decimal? Aggregate { get; init; }
+    public bool Imprest { get; init; }
+    public decimal? ImprestTransactionLimit { get; init; }       // only when Imprest
+    public bool AssociatedRefundAccount { get; init; }
+    public decimal? NonRankingExcess { get; init; }              // only when AssociatedRefundAccount
+
     public EntityRef? Insurer { get; init; }
+    public EntityRef? ReInsurer { get; init; }
+    public EntityRef? Captive { get; init; }
     public IReadOnlyList<EntityRef> Brokers { get; init; } = [];
     public IReadOnlyList<Policyholder> Policyholders { get; init; } = [];
     public IReadOnlyList<Driver> Drivers { get; init; } = [];

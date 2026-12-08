@@ -26,7 +26,7 @@ Everything is under `/api/v1`. A breaking change gets a new `v2/...` route in it
 | POST | `/policies` | 201, 400, 409 number taken |
 | PUT | `/policies/{id}` | 200, 400, 404, 409 number taken |
 | GET | `/clients` | with their schemes |
-| GET | `/entities` | `role` = `Insurer` / `Broker` |
+| GET | `/entities` | `role` = `Insurer` / `Broker` / `ReInsurer` / `Captive` |
 | GET | `/entities/{id}` | |
 | POST | `/entities` | 409 if the name already exists with that role |
 
@@ -40,9 +40,12 @@ Unexpected errors are a 500 with a `traceId`.
 - Currency must be one of the scheme's. Year of account is Fleet only.
 - Policy numbers are unique across all clients, case-insensitive.
 - A vehicle can come off cover and back on, but the same registration can't be on cover twice at the same time.
-- Client, scheme, insurer and brokers are stored as `{ id, name }`; the server looks the names up.
+- Client, scheme and the involved entities are stored as `{ id, name }`; the server looks the names up.
 - The client can't change on edit (it's the partition key).
-- Insurers/brokers can be created on the spot in the wizard. They are saved straight away.
+- Re-insurer and captive are optional, one each. Insurers, re-insurers, captives and brokers can be created on the spot in the wizard; they are saved straight away.
+- The fields from the policy event mapping (jurisdiction, region, trigger date, vehicle use, aggregate, imprest, refund account…)
+  are all optional for now. Which ones are required gets decided with the events.
+  Imprest transaction limit is kept only when Imprest = Yes, non ranking excess only when Associated refund account = Yes.
 
 ## How a few things work
 

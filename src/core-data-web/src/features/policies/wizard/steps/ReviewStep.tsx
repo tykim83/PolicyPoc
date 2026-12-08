@@ -2,17 +2,21 @@ import { useAtomValue } from 'jotai'
 import { formatDate, formatMoney, personName } from '../../../../shared/format'
 import { KeyValues } from '../../../../shared/ui/layout'
 import { clientTypeLabels } from '../../../clients/clientTypes'
-import { brokersAtom, insurersAtom } from '../../../entities/entityAtoms'
+import { brokersAtom, captivesAtom, insurersAtom, reInsurersAtom } from '../../../entities/entityAtoms'
 import { effectiveExcess, hasAnyValue } from '../../excess'
 import { coverTypes, excessCategories, labelOf } from '../../policyLookups'
 import { isInsurerClient } from '../policyDraft'
 import { useDraft, useDraftClient } from '../wizardAtoms'
+
+const yesNo = (value: boolean) => (value ? 'Yes' : 'No')
 
 export function ReviewStep() {
   const { draft: d } = useDraft()
   const client = useDraftClient()
   const insurers = useAtomValue(insurersAtom)
   const brokers = useAtomValue(brokersAtom)
+  const reInsurers = useAtomValue(reInsurersAtom)
+  const captives = useAtomValue(captivesAtom)
 
   const scheme = client?.schemes.find((s) => s.id === d.schemeId)
   const insurerName = isInsurerClient(client) ? `${client?.name} (client)` : insurers.find((e) => e.id === d.insurerId)?.name
@@ -48,10 +52,34 @@ export function ReviewStep() {
         ['Sub class of business', d.subClassOfBusiness],
         ['Deductible', money(d.deductible)],
         ['Currency', d.currency],
+        ['Policy reference', d.policyRef],
+        ['Contract name', d.contractName],
+        ['Policy name', d.policyName],
+      ]} />
+
+      <h3>Claims handling</h3>
+      <KeyValues items={[
+        ['Jurisdiction', d.jurisdiction],
+        ['Region', d.region],
+        ['Policy trigger date', d.policyTriggerDate],
+        ['Vehicle use', d.vehicleUse],
+        ['Uninsured loss recovery', yesNo(d.uninsuredLossRecovery)],
+      ]} />
+
+      <h3>Financial</h3>
+      <KeyValues items={[
+        ['Aggregate', money(d.aggregate)],
+        ['Imprest', d.imprest ? `Yes – limit ${money(d.imprestTransactionLimit) || 'not set'}` : 'No'],
+        ['Associated refund account', d.associatedRefundAccount ? `Yes – non ranking excess ${money(d.nonRankingExcess) || 'not set'}` : 'No'],
       ]} />
 
       <h3>Involvements</h3>
-      <KeyValues items={[['Insurer', insurerName], ['Brokers', brokerNames || 'None']]} />
+      <KeyValues items={[
+        ['Insurer', insurerName],
+        ['Re-insurer', reInsurers.find((e) => e.id === d.reInsurerId)?.name ?? 'None'],
+        ['Captive', captives.find((e) => e.id === d.captiveId)?.name ?? 'None'],
+        ['Brokers', brokerNames || 'None'],
+      ]} />
 
       <h3>Excesses</h3>
       <KeyValues items={excessCategories.map(({ key, label }) => [

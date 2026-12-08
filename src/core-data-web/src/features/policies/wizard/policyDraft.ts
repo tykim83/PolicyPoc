@@ -23,7 +23,22 @@ export type PolicyDraft = {
   subClassOfBusiness: string
   deductible: number | null
   currency: string
+  policyRef: string
+  contractName: string
+  policyName: string
+  jurisdiction: string
+  region: string
+  policyTriggerDate: string
+  vehicleUse: string
+  uninsuredLossRecovery: boolean
+  aggregate: number | null
+  imprest: boolean
+  imprestTransactionLimit: number | null
+  associatedRefundAccount: boolean
+  nonRankingExcess: number | null
   insurerId: string
+  reInsurerId: string
+  captiveId: string
   brokerIds: string[]
   policyholders: Policyholder[]
   drivers: Driver[]
@@ -45,7 +60,10 @@ export const emptyDraft = (): PolicyDraft => ({
   cancelled: false, cancelledDate: '', cancelledTime: '00:00',
   yearOfAccount: thisYear, classOfBusiness: '', subClassOfBusiness: '',
   deductible: null, currency: '',
-  insurerId: '', brokerIds: [],
+  policyRef: '', contractName: '', policyName: '', jurisdiction: '', region: '', policyTriggerDate: '', vehicleUse: '',
+  uninsuredLossRecovery: false, aggregate: null, imprest: false, imprestTransactionLimit: null,
+  associatedRefundAccount: false, nonRankingExcess: null,
+  insurerId: '', reInsurerId: '', captiveId: '', brokerIds: [],
   policyholders: [newPolicyholder()], drivers: [], anyDriverUnnamed: { enabled: false, excessOverride: null },
   overridesApply: false, excess: {}, vehicles: [],
 })
@@ -87,7 +105,22 @@ export function draftFromPolicy(p: PolicyDetail): PolicyDraft {
     subClassOfBusiness: p.subClassOfBusiness ?? '',
     deductible: p.deductible,
     currency: p.currency ?? '',
+    policyRef: p.policyRef ?? '',
+    contractName: p.contractName ?? '',
+    policyName: p.policyName ?? '',
+    jurisdiction: p.jurisdiction ?? '',
+    region: p.region ?? '',
+    policyTriggerDate: p.policyTriggerDate ?? '',
+    vehicleUse: p.vehicleUse ?? '',
+    uninsuredLossRecovery: p.uninsuredLossRecovery,
+    aggregate: p.aggregate,
+    imprest: p.imprest,
+    imprestTransactionLimit: p.imprestTransactionLimit,
+    associatedRefundAccount: p.associatedRefundAccount,
+    nonRankingExcess: p.nonRankingExcess,
     insurerId: p.insurer?.entityId ?? '',
+    reInsurerId: p.reInsurer?.entityId ?? '',
+    captiveId: p.captive?.entityId ?? '',
     brokerIds: p.brokers.map((b) => b.entityId),
     policyholders: p.policyholders.length
       ? p.policyholders.map((h) => ({ ...h, address: h.address ?? emptyAddress() }))
@@ -120,7 +153,22 @@ export function toForm(d: PolicyDraft): PolicyForm {
     subClassOfBusiness: d.subClassOfBusiness,
     deductible: d.deductible,
     currency: d.currency,
+    policyRef: d.policyRef.trim(),
+    contractName: d.contractName.trim(),
+    policyName: d.policyName.trim(),
+    jurisdiction: d.jurisdiction,
+    region: d.region,
+    policyTriggerDate: d.policyTriggerDate,
+    vehicleUse: d.vehicleUse,
+    uninsuredLossRecovery: d.uninsuredLossRecovery,
+    aggregate: d.aggregate,
+    imprest: d.imprest,
+    imprestTransactionLimit: d.imprest ? d.imprestTransactionLimit : null,
+    associatedRefundAccount: d.associatedRefundAccount,
+    nonRankingExcess: d.associatedRefundAccount ? d.nonRankingExcess : null,
     insurerId: d.insurerId,
+    reInsurerId: d.reInsurerId,
+    captiveId: d.captiveId,
     brokerIds: d.brokerIds.filter(Boolean),
     policyholders: d.policyholders.map((h) => ({ ...h, excessOverride: keepOverride(h.excessOverride) })),
     drivers: d.drivers.map((x) => ({ ...x, excessOverride: keepOverride(x.excessOverride) })),

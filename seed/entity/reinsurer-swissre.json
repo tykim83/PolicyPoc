@@ -1,0 +1,25 @@
+{
+  "id": "b6f2c8d1-7e3a-4f59-a0c4-1d2e3f4a5b61",
+  "type": "Entity",
+  "entityType": "Organisation",
+  "partitionKey": "b6f2c8d1-7e3a-4f59-a0c4-1d2e3f4a5b61",
+  "tenant": "claims",
+  "name": "Swiss Re International SE (UK Branch)",
+  "phone": "020 7933 3000",
+  "address": {
+    "line1": "30 St Mary Axe",
+    "line2": null,
+    "line3": null,
+    "town": "London",
+    "county": null,
+    "postcode": "EC3A 8EP",
+    "country": "United Kingdom"
+  },
+  "roles": [
+    "ReInsurer"
+  ],
+  "supplierTypes": [],
+  "active": true,
+  "createdAt": "2026-12-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

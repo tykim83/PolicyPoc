@@ -24,11 +24,26 @@
   "typeOfInsurer": "Insurer",
   "deductible": null,
   "currency": "GBP",
+  "policyRef": null,
+  "contractName": null,
+  "policyName": "Aviva Private Motor",
+  "jurisdiction": "Scotland",
+  "region": "UK",
+  "policyTriggerDate": "Instruction Date",
+  "vehicleUse": "Social, domestic, pleasure & commuting",
+  "uninsuredLossRecovery": false,
+  "aggregate": null,
+  "imprest": false,
+  "imprestTransactionLimit": null,
+  "associatedRefundAccount": false,
+  "nonRankingExcess": null,
   "insurer": null,
+  "reInsurer": null,
+  "captive": null,
   "brokers": [],
   "policyholders": [
     {
-      "id": "ph-1",
+      "id": "5b8e2d4f-6a1c-4e3b-9d7f-0a1b2c3d4e01",
       "isLead": true,
       "type": "Person",
       "title": "Mr",
@@ -47,11 +62,14 @@
         "postcode": "LS1 4AP",
         "country": "United Kingdom"
       },
-      "vulnerability": null,
+      "vulnerability": {
+        "adaptation": "PreferredCommunicationMethod",
+        "other": null
+      },
       "excessOverride": null
     },
     {
-      "id": "ph-2",
+      "id": "5b8e2d4f-6a1c-4e3b-9d7f-0a1b2c3d4e02",
       "isLead": false,
       "type": "Person",
       "title": "Mrs",
@@ -71,10 +89,87 @@
         "country": "United Kingdom"
       },
       "vulnerability": null,
-      "excessOverride": null
+      "excessOverride": {
+        "accidentalDamage": {
+          "compulsory": null,
+          "voluntary": 250
+        },
+        "glassReplacement": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "glassRepair": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "fireAndTheft": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "maliciousDamage": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "contents": {
+          "compulsory": null,
+          "voluntary": null
+        }
+      }
     }
   ],
-  "drivers": [],
+  "drivers": [
+    {
+      "id": "5b8e2d4f-6a1c-4e3b-9d7f-0a1b2c3d4e11",
+      "title": "Miss",
+      "firstName": "Emily",
+      "middleName": null,
+      "lastName": "Smith",
+      "dateOfBirth": "2006-01-12",
+      "email": null,
+      "phone": "07700 900333",
+      "address": {
+        "line1": "12 Park Row",
+        "line2": null,
+        "line3": null,
+        "town": "Leeds",
+        "county": "West Yorkshire",
+        "postcode": "LS1 4AP",
+        "country": "United Kingdom"
+      },
+      "vulnerability": {
+        "adaptation": "OtherRequirements",
+        "other": "Hearing impaired – contact by text or email"
+      },
+      "excessOverride": {
+        "accidentalDamage": {
+          "compulsory": 400,
+          "voluntary": null
+        },
+        "glassReplacement": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "glassRepair": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "fireAndTheft": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "maliciousDamage": {
+          "compulsory": null,
+          "voluntary": null
+        },
+        "contents": {
+          "compulsory": null,
+          "voluntary": null
+        }
+      },
+      "startDate": "2026-06-01",
+      "endDate": null
+    }
+  ],
   "anyDriverUnnamed": {
     "enabled": false,
     "excessOverride": null
@@ -85,7 +180,7 @@
       "voluntary": 100
     },
     "glassReplacement": {
-      "compulsory": null,
+      "compulsory": 100,
       "voluntary": null
     },
     "glassRepair": {
@@ -93,15 +188,15 @@
       "voluntary": null
     },
     "fireAndTheft": {
-      "compulsory": null,
+      "compulsory": 250,
       "voluntary": null
     },
     "maliciousDamage": {
-      "compulsory": null,
+      "compulsory": 250,
       "voluntary": null
     },
     "contents": {
-      "compulsory": null,
+      "compulsory": 75,
       "voluntary": null
     }
   },
