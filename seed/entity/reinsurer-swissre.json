@@ -6,15 +6,22 @@
   "tenant": "claims",
   "name": "Swiss Re International SE (UK Branch)",
   "phone": "020 7933 3000",
-  "address": {
-    "line1": "30 St Mary Axe",
-    "line2": null,
-    "line3": null,
-    "town": "London",
-    "county": null,
-    "postcode": "EC3A 8EP",
-    "country": "United Kingdom"
-  },
+  "addresses": [
+    {
+      "id": "bc95da9a-63b2-5cc6-a9ec-572fb7db9f09",
+      "locationType": "Correspondence",
+      "region": "UK",
+      "startDate": null,
+      "endDate": null,
+      "line1": "30 St Mary Axe",
+      "line2": null,
+      "line3": null,
+      "town": "London",
+      "county": null,
+      "postcode": "EC3A 8EP",
+      "country": "United Kingdom"
+    }
+  ],
   "roles": [
     "ReInsurer"
   ],

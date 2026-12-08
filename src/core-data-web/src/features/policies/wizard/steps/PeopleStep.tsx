@@ -1,38 +1,33 @@
-import { Checkbox, Segmented, TextField } from '../../../../shared/ui/fields'
+import { Checkbox, TextField } from '../../../../shared/ui/fields'
 import { removeAt, replaceAt } from '../../../../shared/lists'
-import type { Driver, Policyholder } from '../../policyTypes'
-import { OrganisationFields } from '../../../../shared/ui/OrganisationFields'
+import type { Driver } from '../../policyTypes'
 import { PersonFields } from '../PartyFields'
-import { newDriver, newPolicyholder } from '../policyDraft'
+import { newDriver, newPolicyholder, type PolicyholderDraft } from '../policyDraft'
+import { PolicyholderPicker } from '../PolicyholderPicker'
 import { useDraft } from '../wizardAtoms'
 
 export function PeopleStep() {
   const { draft, update } = useDraft()
 
-  const setHolder = (i: number, holder: Policyholder) => update({ policyholders: replaceAt(draft.policyholders, i, holder) })
+  const setHolder = (i: number, holder: PolicyholderDraft) => update({ policyholders: replaceAt(draft.policyholders, i, holder) })
   const setDriver = (i: number, driver: Driver) => update({ drivers: replaceAt(draft.drivers, i, driver) })
 
   return (
     <>
       <h3>Policyholders <i className="hint">who the policy covers – not the client</i></h3>
       {draft.policyholders.map((holder, i) => (
-        <div className="card" key={i}>
+        <div className="card" key={holder.entityId || `new-${i}`}>
           <div className="card-head">
             <span>Policyholder {i + 1} {i === 0 && <span className="tag">Main policyholder</span>}</span>
             {i > 0 && (
               <button className="btn small danger" onClick={() => update({ policyholders: removeAt(draft.policyholders, i) })}>Remove</button>
             )}
           </div>
-          <Segmented value={holder.type} options={['Person', 'Organisation'] as const} onChange={(type) => setHolder(i, { ...holder, type })} />
-          {holder.type === 'Person' && <PersonFields value={holder} onChange={(v) => setHolder(i, v)} />}
-          {holder.type === 'Organisation' && (
-            <OrganisationFields
-              name={holder.name}
-              phone={holder.phone}
-              address={holder.address}
-              onChange={(patch) => setHolder(i, { ...holder, ...patch })}
-            />
-          )}
+          <PolicyholderPicker
+            value={holder}
+            onChange={(v) => setHolder(i, v)}
+            excludeIds={draft.policyholders.map((h) => h.entityId).filter(Boolean)}
+          />
         </div>
       ))}
       <button className="btn" onClick={() => update({ policyholders: [...draft.policyholders, newPolicyholder()] })}>

@@ -43,6 +43,17 @@ public static class CosmosExtensions
         }
     }
 
+    // Several point reads in one call, for containers whose partition key is the id (entity).
+    // About 1 RU per document, same as reading them one by one. Ids that don't exist are left out.
+    public static async Task<List<T>> ReadManyByIdAsync<T>(this Container container, IEnumerable<string> ids, CancellationToken ct)
+    {
+        var items = ids.Distinct().Select(id => (id, new PartitionKey(id))).ToList();
+        if (items.Count == 0) return [];
+
+        var response = await container.ReadManyItemsAsync<T>(items, cancellationToken: ct);
+        return response.Resource.ToList();
+    }
+
     public static async Task<List<T>> ToListAsync<T>(this IQueryable<T> query, CancellationToken ct)
     {
         var results = new List<T>();

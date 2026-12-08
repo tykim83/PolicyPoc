@@ -6,7 +6,7 @@ using Microsoft.Azure.Functions.Worker;
 
 namespace CoreData.Api.Features.Entities.GetEntities;
 
-// GET /api/v1/entities?role=Insurer – active organisations, optionally by role.
+// GET /api/v1/entities?role=Insurer – active organisations and people, optionally by role.
 public sealed class GetEntitiesFunc(GetEntitiesHandler handler, IValidator<GetEntitiesRequest> validator)
 {
     [Function("GetEntities")]

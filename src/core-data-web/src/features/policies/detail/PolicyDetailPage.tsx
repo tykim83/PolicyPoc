@@ -4,11 +4,13 @@ import { selectedPolicyAtom, selectedPolicyIdAtom } from '../policyAtoms'
 import { openEditWizardAtom } from '../wizard/wizardAtoms'
 import { DetailsTab } from './DetailsTab'
 import { ExcessTab } from './ExcessTab'
+import { FinancialTab } from './FinancialTab'
+import { InvolvementsTab } from './InvolvementsTab'
 import { PeopleTab } from './PeopleTab'
 import { VehiclesTab } from './VehiclesTab'
 import { Empty, Panel } from '../../../shared/ui/layout'
 
-const tabs = ['Policy Details', 'Policy Excesses', 'Policyholder(s)/Drivers', 'Vehicles', 'Documents'] as const
+const tabs = ['Policy Details', 'Policy Excesses', 'Financial Excesses', 'Policy Involvements', 'Policyholder(s)/Drivers', 'Vehicles', 'Documents'] as const
 
 // Full page for one policy, like the mockup: breadcrumbs, header, ⋮ menu and tabs.
 export function PolicyDetailPage() {
@@ -21,7 +23,7 @@ export function PolicyDetailPage() {
   if (!policy) return null
 
   const lead = policy.policyholders.find((h) => h.isLead)
-  const leadName = lead ? (lead.type === 'Organisation' ? lead.name : [lead.title, lead.firstName, lead.lastName].filter(Boolean).join(' ')) : policy.client.name
+  const leadName = lead?.name ?? policy.client.name
 
   return (
     <>
@@ -57,6 +59,8 @@ export function PolicyDetailPage() {
 
       {tab === 'Policy Details' && <DetailsTab policy={policy} />}
       {tab === 'Policy Excesses' && <ExcessTab policy={policy} />}
+      {tab === 'Financial Excesses' && <FinancialTab policy={policy} />}
+      {tab === 'Policy Involvements' && <InvolvementsTab policy={policy} />}
       {tab === 'Policyholder(s)/Drivers' && <PeopleTab policy={policy} />}
       {tab === 'Vehicles' && <VehiclesTab policy={policy} />}
       {tab === 'Documents' && (

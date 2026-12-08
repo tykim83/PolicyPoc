@@ -1,8 +1,11 @@
+using CoreData.Api.Shared;
+
 namespace CoreData.Api.Features.Policies.Shared;
 
 // What the user fills in on the Add/Edit policy wizard.
 // The request of both CreatePolicy and UpdatePolicy (POST and PUT /policies); Update gets the id from the route.
-// Names (client, scheme, insurer, re-insurer, captive, brokers) are not sent: the server looks them up from the ids.
+// Names (client, scheme, insurer, re-insurer, captive, brokers, policyholders) are not sent: the server looks them up from the ids.
+// A policyholder is sent as { entityId, addressIds, excessOverride }.
 public sealed record PolicyFormRequest
 {
     public string ClientId { get; init; } = "";
@@ -46,8 +49,8 @@ public sealed record PolicyFormRequest
     public Excess Excess { get; init; } = new();
     public IReadOnlyList<Vehicle> Vehicles { get; init; } = [];
 
-    // Builds the stored document. People keep their id (other data can point at them);
-    // new people get one. The first policyholder is the lead.
+    // Builds the stored document. Drivers, vehicles and addresses keep their id (other data can point at them);
+    // new ones get one. The first policyholder is the lead.
     public PolicyDocument ToDocument(string id, PolicyReferences refs) => new()
     {
         Id = id,
@@ -84,12 +87,15 @@ public sealed record PolicyFormRequest
         ReInsurer = refs.ReInsurer,
         Captive = refs.Captive,
         Brokers = refs.Brokers,
-        Policyholders = Policyholders.Select((h, i) => h with { Id = KeepOrNewId(h.Id), IsLead = i == 0 }).ToList(),
-        Drivers = Drivers.Select(d => d with { Id = KeepOrNewId(d.Id) }).ToList(),
+        Policyholders = Policyholders.Select((h, i) => h with
+        {
+            Name = refs.Policyholders[h.EntityId].Name,
+            IsLead = i == 0,
+            AddressIds = h.AddressIds.Distinct().ToList(),
+        }).ToList(),
+        Drivers = Drivers.Select(d => d with { Id = Ids.KeepOrNew(d.Id), Addresses = Address.WithIds(d.Addresses) }).ToList(),
         AnyDriverUnnamed = AnyDriverUnnamed,
         Excess = Excess,
-        Vehicles = Vehicles.Select(v => v with { Id = KeepOrNewId(v.Id), Registration = PolicyLookups.NormalizeRegistration(v.Registration) }).ToList(),
+        Vehicles = Vehicles.Select(v => v with { Id = Ids.KeepOrNew(v.Id), Registration = PolicyLookups.NormalizeRegistration(v.Registration) }).ToList(),
     };
-
-    private static string KeepOrNewId(string? id) => string.IsNullOrWhiteSpace(id) ? Guid.NewGuid().ToString() : id;
 }

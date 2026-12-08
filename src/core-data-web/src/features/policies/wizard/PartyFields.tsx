@@ -1,9 +1,9 @@
-import { AddressFields } from '../../../shared/ui/OrganisationFields'
+import { AddressListFields } from '../../../shared/ui/AddressFields'
 import { Checkbox, SelectField, TextField } from '../../../shared/ui/fields'
 import { adaptations, titles } from '../policyLookups'
 import type { Person } from '../policyTypes'
 
-// Person fields: used for person policyholders and named drivers.
+// Person fields: used for person policyholders (the entity) and named drivers.
 export function PersonFields<T extends Person>({ value, onChange }: { value: T; onChange: (value: T) => void }) {
   const set = (patch: Partial<Person>) => onChange({ ...value, ...patch })
   const vulnerable = value.vulnerability !== null
@@ -45,7 +45,7 @@ export function PersonFields<T extends Person>({ value, onChange }: { value: T; 
         )}
       </div>
 
-      <AddressFields value={value.address} onChange={(address) => set({ address })} />
+      <AddressListFields value={value.addresses} onChange={(addresses) => set({ addresses })} />
     </>
   )
 }

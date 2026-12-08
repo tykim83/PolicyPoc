@@ -3,20 +3,17 @@ using CoreData.Api.Shared;
 
 namespace CoreData.Api.Features.Entities.CreateEntity;
 
+// The new entity with its address ids, so the caller can select it and its addresses straight away.
 public sealed record CreateEntityResponse
 {
     public required string Id { get; init; }
     public required string Name { get; init; }
-    public string? Phone { get; init; }
-    public Address? Address { get; init; }
-    public required IReadOnlyList<string> Roles { get; init; }
+    public required IReadOnlyList<Address> Addresses { get; init; }
 
     public static CreateEntityResponse FromDocument(EntityDocument doc) => new()
     {
         Id = doc.Id,
         Name = doc.Name,
-        Phone = doc.Phone,
-        Address = doc.Address,
-        Roles = doc.Roles,
+        Addresses = doc.Addresses,
     };
 }

@@ -15,9 +15,11 @@ public sealed record PolicyReferences(
     EntityRef? Insurer,
     EntityRef? ReInsurer,
     EntityRef? Captive,
-    IReadOnlyList<EntityRef> Brokers);
+    IReadOnlyList<EntityRef> Brokers,
+    IReadOnlyDictionary<string, EntityDocument> Policyholders);
 
 // Checks the form against the other containers and builds the { id, name } references.
+// Policyholders: the entity must exist with the Policyholder role, and the selected addresses must be its own.
 // Shared by CreatePolicy and UpdatePolicy.
 public sealed class PolicyReferenceResolver(CosmosContainers cosmos)
 {
@@ -59,6 +61,8 @@ public sealed class PolicyReferenceResolver(CosmosContainers cosmos)
             if (broker is not null) brokers.Add(broker);
         }
 
+        var policyholders = await ReadPolicyholdersAsync(form.Policyholders, errors, ct);
+
         if (errors.Count > 0) return (null, errors);
 
         var references = new PolicyReferences(
@@ -68,9 +72,33 @@ public sealed class PolicyReferenceResolver(CosmosContainers cosmos)
             insurer,
             reInsurer,
             captive,
-            brokers);
+            brokers,
+            policyholders);
 
         return (references, errors);
+    }
+
+    private async Task<Dictionary<string, EntityDocument>> ReadPolicyholdersAsync(IReadOnlyList<Policyholder> holders, List<ValidationFailure> errors, CancellationToken ct)
+    {
+        // One call for all of them.
+        var entities = (await cosmos.Entity.ReadManyByIdAsync<EntityDocument>(holders.Select(h => h.EntityId), ct))
+            .Where(e => e.Roles.Contains(EntityRoles.Policyholder))
+            .ToDictionary(e => e.Id);
+
+        for (var i = 0; i < holders.Count; i++)
+        {
+            if (!entities.TryGetValue(holders[i].EntityId, out var entity))
+            {
+                errors.Add(new($"policyholders[{i}].entityId", "Policyholder not found"));
+                continue;
+            }
+
+            var ownAddressIds = entity.Addresses.Select(a => a.Id).ToHashSet();
+            if (holders[i].AddressIds.Any(id => !ownAddressIds.Contains(id)))
+                errors.Add(new($"policyholders[{i}].addressIds", $"An address does not belong to {entity.Name}"));
+        }
+
+        return entities;
     }
 
     private async Task<EntityRef?> ReadEntityAsync(string id, string role, string field, List<ValidationFailure> errors, CancellationToken ct)

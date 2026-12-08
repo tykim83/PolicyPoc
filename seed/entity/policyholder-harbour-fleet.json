@@ -1,0 +1,61 @@
+{
+  "id": "0f6c1a9e-2b3d-4c5e-8f7a-1b2c3d4e5f01",
+  "type": "Entity",
+  "entityType": "Organisation",
+  "partitionKey": "0f6c1a9e-2b3d-4c5e-8f7a-1b2c3d4e5f01",
+  "tenant": "claims",
+  "name": "Harbour Fleet Services Ltd",
+  "email": "fleet@harbourfleet.example",
+  "phone": "0117 496 0321",
+  "addresses": [
+    {
+      "id": "00c2367a-22d1-5dc1-b4a1-b554b6802c3d",
+      "locationType": "Billing",
+      "region": "UK",
+      "startDate": null,
+      "endDate": null,
+      "line1": "2 Temple Quay",
+      "line2": null,
+      "line3": null,
+      "town": "Bristol",
+      "county": null,
+      "postcode": "BS1 6DZ",
+      "country": "United Kingdom"
+    },
+    {
+      "id": "f7a1f83e-4f6c-5659-b97f-235b0d38adf3",
+      "locationType": "Depot",
+      "region": "UK",
+      "startDate": "2021-03-01",
+      "endDate": null,
+      "line1": "Unit 4, Avonmouth Way",
+      "line2": null,
+      "line3": null,
+      "town": "Bristol",
+      "county": null,
+      "postcode": "BS11 9YA",
+      "country": "United Kingdom"
+    },
+    {
+      "id": "d2be9cc2-b90f-5644-a005-4f8fdb14bdb1",
+      "locationType": "Depot",
+      "region": "UK",
+      "startDate": "2025-09-01",
+      "endDate": null,
+      "line1": "Unit 9, Trafford Park Road",
+      "line2": null,
+      "line3": null,
+      "town": "Manchester",
+      "county": null,
+      "postcode": "M17 1PG",
+      "country": "United Kingdom"
+    }
+  ],
+  "roles": [
+    "Policyholder"
+  ],
+  "supplierTypes": [],
+  "active": true,
+  "createdAt": "2026-12-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

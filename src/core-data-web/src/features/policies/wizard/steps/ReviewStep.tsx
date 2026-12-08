@@ -25,36 +25,35 @@ export function ReviewStep() {
   const dateTime = (date: string, time: string) => (date ? `${formatDate(date)} ${time}` : '')
   const policyExcess = effectiveExcess(d.excess, null)
   const overridden = [
-    ...d.policyholders.filter((h) => hasAnyValue(h.excessOverride)).map((h) => h.name || personName(h)),
+    ...d.policyholders.filter((h) => hasAnyValue(h.excessOverride)).map((h) => h.name),
     ...d.drivers.filter((x) => hasAnyValue(x.excessOverride)).map((x) => personName(x)),
     ...(d.anyDriverUnnamed.enabled && hasAnyValue(d.anyDriverUnnamed.excessOverride) ? ['Any driver – Unnamed'] : []),
   ]
 
   return (
     <div className="review">
+      <h3>Policy details</h3>
+      <KeyValues items={[
+        ['Policy type', d.policyType],
+        ['Cover type', labelOf(coverTypes, d.coverType)],
+        ['Class of business', d.classOfBusiness],
+        ['Sub class of business', d.subClassOfBusiness],
+        ['Policy number', d.policyNumber],
+        ...(d.policyType === 'Fleet' ? [['Year of account', d.yearOfAccount] as [string, number | null]] : []),
+        ['Start', dateTime(d.startDate, d.startTime)],
+        ['End', dateTime(d.endDate, d.endTime)],
+        ['Cancelled', d.cancelled ? `Yes – ${dateTime(d.cancelledDate, d.cancelledTime)}` : 'No'],
+        ['Currency', d.currency],
+        ['Policy reference', d.policyRef],
+        ['Contract name', d.contractName],
+        ['Policy name', d.policyName],
+      ]} />
+
       <h3>Client information</h3>
       <KeyValues items={[
         ['Client', client?.name],
         ['Client type', client ? clientTypeLabels[client.clientType] : ''],
         ['Scheme', scheme?.name],
-      ]} />
-
-      <h3>Policy details</h3>
-      <KeyValues items={[
-        ['Policy type', d.policyType],
-        ['Policy number', d.policyNumber],
-        ['Cover type', labelOf(coverTypes, d.coverType)],
-        ...(d.policyType === 'Fleet' ? [['Year of account', d.yearOfAccount] as [string, number | null]] : []),
-        ['Start', dateTime(d.startDate, d.startTime)],
-        ['End', dateTime(d.endDate, d.endTime)],
-        ['Cancelled', d.cancelled ? `Yes – ${dateTime(d.cancelledDate, d.cancelledTime)}` : 'No'],
-        ['Class of business', d.classOfBusiness],
-        ['Sub class of business', d.subClassOfBusiness],
-        ['Deductible', money(d.deductible)],
-        ['Currency', d.currency],
-        ['Policy reference', d.policyRef],
-        ['Contract name', d.contractName],
-        ['Policy name', d.policyName],
       ]} />
 
       <h3>Claims handling</h3>
@@ -68,6 +67,7 @@ export function ReviewStep() {
 
       <h3>Financial</h3>
       <KeyValues items={[
+        ['Deductible', money(d.deductible)],
         ['Aggregate', money(d.aggregate)],
         ['Imprest', d.imprest ? `Yes – limit ${money(d.imprestTransactionLimit) || 'not set'}` : 'No'],
         ['Associated refund account', d.associatedRefundAccount ? `Yes – non ranking excess ${money(d.nonRankingExcess) || 'not set'}` : 'No'],
@@ -89,7 +89,7 @@ export function ReviewStep() {
       <p className="muted">{d.overridesApply && overridden.length ? `Overrides: ${overridden.join(', ')}` : 'No overrides – the policy excess applies to everyone.'}</p>
 
       <h3>Policyholders</h3>
-      <ul>{d.policyholders.map((h, i) => <li key={i}>{h.type === 'Organisation' ? h.name : personName(h)} ({h.type}){i === 0 && ' – main'}</li>)}</ul>
+      <ul>{d.policyholders.map((h, i) => <li key={i}>{h.name}{i === 0 && ' – main'} ({h.addressIds.length} address{h.addressIds.length === 1 ? '' : 'es'} on this policy)</li>)}</ul>
 
       <h3>Named drivers</h3>
       {d.drivers.length || d.anyDriverUnnamed.enabled ? (

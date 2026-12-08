@@ -26,9 +26,10 @@ Everything is under `/api/v1`. A breaking change gets a new `v2/...` route in it
 | POST | `/policies` | 201, 400, 409 number taken |
 | PUT | `/policies/{id}` | 200, 400, 404, 409 number taken |
 | GET | `/clients` | with their schemes |
-| GET | `/entities` | `role` = `Insurer` / `Broker` / `ReInsurer` / `Captive` |
+| GET | `/entities` | `role` = `Insurer` / `Broker` / `ReInsurer` / `Captive` / `Policyholder` |
 | GET | `/entities/{id}` | |
-| POST | `/entities` | 409 if the name already exists with that role |
+| POST | `/entities` | 201, 400, 409 if an organisation with that name and role exists |
+| PUT | `/entities/{id}` | 200, 400, 404, 409 |
 
 All errors are ProblemDetails. Validation errors name the field: `{ "errors": { "drivers[0].lastName": [...] } }`.
 Unexpected errors are a 500 with a `traceId`.
@@ -37,6 +38,12 @@ Unexpected errors are a 500 with a `traceId`.
 
 - Insurer client → it is the insurer. Any other client → pick an insurer.
 - At least one policyholder (person or organisation). The policyholder is never the client.
+- A policyholder is an entity (role `Policyholder`), so the same one can be on many policies. The policy stores
+  `{ entityId, name, isLead, addressIds, excessOverride }`: which of the entity's addresses apply to this policy, and the excess
+  (excess belongs to the policy, not the entity). Details, addresses and vulnerability live on the entity; the policy reads
+  them in one call (`ReadMany`, ~1 RU each). `name` is a copy for the list, refreshed when the policy is saved.
+- Everything with an address has a list of them (entities, named drivers): location type (Billing / Correspondence /
+  Instructing / Depot), region, start and end date. Addresses keep their id across edits.
 - Currency must be one of the scheme's. Year of account is Fleet only.
 - Policy numbers are unique across all clients, case-insensitive.
 - A vehicle can come off cover and back on, but the same registration can't be on cover twice at the same time.
@@ -93,7 +100,8 @@ New feature: add `Features/<Area>/<Feature>/`, register it in `<Area>Features.cs
   Fix: a reservation document per number (id = the number, one shared partition); Cosmos rejects the second insert.
 - **Tenant**: documents have `tenant` but no query filters on it. Take it from the token and filter everywhere.
 - **Paging**: lists return everything. Add `pageSize` + Cosmos continuation token.
-- **Search**: only matches the policy number.
+- **Search**: only matches the policy number. The wizard loads every policyholder into one dropdown: needs a search endpoint.
+- **Entity edits**: changing a policyholder changes it on all its policies, last save wins (same as policies, see ETag).
 - **Cross-partition reads**: get/update policy by id query across clients. Fine now; at scale route by client
   or keep an id → client lookup.
 

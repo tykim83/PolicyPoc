@@ -1,10 +1,9 @@
-import { emptyAddress } from '../../../shared/types'
 import type { Client } from '../../clients/clientTypes'
 import type { AnyDriverUnnamed, Driver, Excess, PolicyDetail, PolicyForm, Policyholder, Vehicle } from '../policyTypes'
 import { hasAnyValue } from '../excess'
 
 // What the wizard edits. Same as PolicyForm, except dates and times are separate
-// inputs and "overrides apply" is an explicit Yes/No.
+// inputs, "overrides apply" is an explicit Yes/No, and a policyholder keeps its name for display.
 export type PolicyDraft = {
   clientId: string
   schemeId: string
@@ -40,13 +39,15 @@ export type PolicyDraft = {
   reInsurerId: string
   captiveId: string
   brokerIds: string[]
-  policyholders: Policyholder[]
+  policyholders: PolicyholderDraft[]
   drivers: Driver[]
   anyDriverUnnamed: AnyDriverUnnamed
   overridesApply: boolean
   excess: Excess
   vehicles: Vehicle[]
 }
+
+export type PolicyholderDraft = Policyholder & { name: string }
 
 export const steps = ['Client', 'Policy details', 'Policy involvements', 'Policyholder & Drivers', 'Vehicles', 'Excesses', 'Review']
 
@@ -68,13 +69,12 @@ export const emptyDraft = (): PolicyDraft => ({
   overridesApply: false, excess: {}, vehicles: [],
 })
 
-const emptyPerson = () => ({
-  title: '', firstName: '', middleName: '', lastName: '', dateOfBirth: '', email: '', phone: '',
-  address: emptyAddress(), vulnerability: null, excessOverride: null,
+// Empty until a policyholder entity is picked or created.
+export const newPolicyholder = (): PolicyholderDraft => ({ entityId: '', name: '', addressIds: [], excessOverride: null })
+export const newDriver = (startDate: string): Driver => ({
+  id: '', title: '', firstName: '', middleName: '', lastName: '', dateOfBirth: '', email: '', phone: '',
+  addresses: [], vulnerability: null, excessOverride: null, startDate, endDate: '',
 })
-
-export const newPolicyholder = (): Policyholder => ({ ...emptyPerson(), id: '', isLead: false, type: '', name: '' })
-export const newDriver = (startDate: string): Driver => ({ ...emptyPerson(), id: '', startDate, endDate: '' })
 export const newVehicle = (startDate: string): Vehicle => ({
   id: '', registration: '', registrationDate: '', registeredOwner: '', vehicleType: '', make: '', model: '', fuel: '',
   value: null, annualMileage: null, currentMileage: null, securityDevice: '', modifications: '',
@@ -123,9 +123,9 @@ export function draftFromPolicy(p: PolicyDetail): PolicyDraft {
     captiveId: p.captive?.entityId ?? '',
     brokerIds: p.brokers.map((b) => b.entityId),
     policyholders: p.policyholders.length
-      ? p.policyholders.map((h) => ({ ...h, address: h.address ?? emptyAddress() }))
+      ? p.policyholders.map((h) => ({ entityId: h.entityId, name: h.name, addressIds: h.addressIds, excessOverride: h.excessOverride }))
       : [newPolicyholder()],
-    drivers: p.drivers.map((d) => ({ ...d, address: d.address ?? emptyAddress() })),
+    drivers: p.drivers,
     anyDriverUnnamed: p.anyDriverUnnamed,
     overridesApply: people.some((x) => x.excessOverride) || !!p.anyDriverUnnamed.excessOverride,
     excess: p.excess,
@@ -170,7 +170,7 @@ export function toForm(d: PolicyDraft): PolicyForm {
     reInsurerId: d.reInsurerId,
     captiveId: d.captiveId,
     brokerIds: d.brokerIds.filter(Boolean),
-    policyholders: d.policyholders.map((h) => ({ ...h, excessOverride: keepOverride(h.excessOverride) })),
+    policyholders: d.policyholders.map((h) => ({ entityId: h.entityId, addressIds: h.addressIds, excessOverride: keepOverride(h.excessOverride) })),
     drivers: d.drivers.map((x) => ({ ...x, excessOverride: keepOverride(x.excessOverride) })),
     anyDriverUnnamed: {
       enabled: d.anyDriverUnnamed.enabled,
@@ -202,11 +202,9 @@ export function validateStep(step: number, d: PolicyDraft, client: Client | unde
       return null
     case 3: {
       if (d.policyholders.length === 0) return 'Add at least one policyholder'
-      for (const [i, h] of d.policyholders.entries()) {
-        if (!h.type) return `Policyholder ${i + 1}: select Person or Organisation`
-        if (h.type === 'Organisation' && !h.name) return `Policyholder ${i + 1}: organisation name is required`
-        if (h.type === 'Person' && !h.lastName) return `Policyholder ${i + 1}: last name is required`
-      }
+      for (const [i, h] of d.policyholders.entries())
+        if (!h.entityId) return `Policyholder ${i + 1}: select or create the policyholder (and save it)`
+      if (new Set(d.policyholders.map((h) => h.entityId)).size < d.policyholders.length) return 'The same policyholder is added twice'
       if (d.drivers.some((x) => !x.lastName)) return 'Each named driver needs a last name'
       if (d.drivers.some((x) => !x.startDate)) return 'Each named driver needs a date cover started'
       if (d.drivers.some((x) => x.endDate && x.startDate && x.endDate < x.startDate))

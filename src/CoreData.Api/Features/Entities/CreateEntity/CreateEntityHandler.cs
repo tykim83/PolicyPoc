@@ -7,16 +7,9 @@ namespace CoreData.Api.Features.Entities.CreateEntity;
 
 public sealed class CreateEntityHandler(CosmosContainers cosmos, TimeProvider time)
 {
-    public async Task<Result<CreateEntityResponse>> HandleAsync(CreateEntityRequest request, CancellationToken ct)
+    public async Task<Result<CreateEntityResponse>> HandleAsync(EntityFormRequest request, CancellationToken ct)
     {
-        // Same name with the same role already exists → pick that one instead of creating a duplicate.
-        var name = request.Name.Trim();
-        var sameName = await cosmos.Entity.GetItemLinqQueryable<EntityDocument>()
-            .Where(e => e.Type == EntityDocument.DocumentType && e.Active)
-            .Where(e => e.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
-            .ToListAsync(ct);
-
-        var clash = sameName.FirstOrDefault(e => e.Roles.Intersect(request.Roles).Any());
+        var clash = await cosmos.FindSameOrganisationAsync(request, exceptId: null, ct);
         if (clash is not null)
             return Result<CreateEntityResponse>.Conflict("name", $"{clash.Name} already exists – select it from the list");
 

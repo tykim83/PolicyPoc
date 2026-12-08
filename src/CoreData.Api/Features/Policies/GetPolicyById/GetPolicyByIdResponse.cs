@@ -1,9 +1,12 @@
+using CoreData.Api.Features.Entities.Shared;
 using CoreData.Api.Features.Policies.Shared;
+using CoreData.Api.Shared;
 
 namespace CoreData.Api.Features.Policies.GetPolicyById;
 
 // The whole policy: used by the detail page and to pre-fill the Edit wizard.
-// Same shape as the stored document, without the storage fields (type, partitionKey, tenant).
+// Same shape as the stored document, without the storage fields (type, partitionKey, tenant),
+// and with each policyholder's details and selected addresses read from its entity.
 public sealed record GetPolicyByIdResponse
 {
     public required string Id { get; init; }
@@ -42,7 +45,7 @@ public sealed record GetPolicyByIdResponse
     public EntityRef? ReInsurer { get; init; }
     public EntityRef? Captive { get; init; }
     public required IReadOnlyList<EntityRef> Brokers { get; init; }
-    public required IReadOnlyList<Policyholder> Policyholders { get; init; }
+    public required IReadOnlyList<PolicyholderDetail> Policyholders { get; init; }
     public required IReadOnlyList<Driver> Drivers { get; init; }
     public required AnyDriverUnnamed AnyDriverUnnamed { get; init; }
     public required Excess Excess { get; init; }
@@ -51,7 +54,7 @@ public sealed record GetPolicyByIdResponse
     public DateTimeOffset CreatedAt { get; init; }
     public DateTimeOffset UpdatedAt { get; init; }
 
-    public static GetPolicyByIdResponse FromDocument(PolicyDocument doc) => new()
+    public static GetPolicyByIdResponse FromDocument(PolicyDocument doc, IReadOnlyDictionary<string, EntityDocument> entities) => new()
     {
         Id = doc.Id,
         Client = doc.Client,
@@ -86,12 +89,52 @@ public sealed record GetPolicyByIdResponse
         ReInsurer = doc.ReInsurer,
         Captive = doc.Captive,
         Brokers = doc.Brokers,
-        Policyholders = doc.Policyholders,
+        Policyholders = doc.Policyholders.Select(h => PolicyholderDetail.From(h, entities.GetValueOrDefault(h.EntityId))).ToList(),
         Drivers = doc.Drivers,
         AnyDriverUnnamed = doc.AnyDriverUnnamed,
         Excess = doc.Excess,
         Vehicles = doc.Vehicles,
         CreatedAt = doc.CreatedAt,
         UpdatedAt = doc.UpdatedAt,
+    };
+}
+
+// A policyholder on this policy: the link and excess from the policy, the rest from the entity.
+// Addresses = only the ones selected for this policy. If the entity is gone, only the stored name is left.
+public sealed record PolicyholderDetail
+{
+    public required string EntityId { get; init; }
+    public required string Name { get; init; }
+    public bool IsLead { get; init; }
+    public string? EntityType { get; init; }
+    public string? Title { get; init; }
+    public string? FirstName { get; init; }
+    public string? MiddleName { get; init; }
+    public string? LastName { get; init; }
+    public DateOnly? DateOfBirth { get; init; }
+    public Vulnerability? Vulnerability { get; init; }
+    public string? Email { get; init; }
+    public string? Phone { get; init; }
+    public required IReadOnlyList<string> AddressIds { get; init; }
+    public required IReadOnlyList<Address> Addresses { get; init; }
+    public Excess? ExcessOverride { get; init; }
+
+    public static PolicyholderDetail From(Policyholder holder, EntityDocument? entity) => new()
+    {
+        EntityId = holder.EntityId,
+        Name = entity?.Name ?? holder.Name,
+        IsLead = holder.IsLead,
+        EntityType = entity?.EntityType,
+        Title = entity?.Title,
+        FirstName = entity?.FirstName,
+        MiddleName = entity?.MiddleName,
+        LastName = entity?.LastName,
+        DateOfBirth = entity?.DateOfBirth,
+        Vulnerability = entity?.Vulnerability,
+        Email = entity?.Email,
+        Phone = entity?.Phone,
+        AddressIds = holder.AddressIds,
+        Addresses = entity?.Addresses.Where(a => holder.AddressIds.Contains(a.Id)).ToList() ?? [],
+        ExcessOverride = holder.ExcessOverride,
     };
 }

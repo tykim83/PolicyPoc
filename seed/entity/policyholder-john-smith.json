@@ -1,0 +1,56 @@
+{
+  "id": "5b8e2d4f-6a1c-4e3b-9d7f-0a1b2c3d4e01",
+  "type": "Entity",
+  "entityType": "Person",
+  "partitionKey": "5b8e2d4f-6a1c-4e3b-9d7f-0a1b2c3d4e01",
+  "tenant": "claims",
+  "name": "Mr John Smith",
+  "title": "Mr",
+  "firstName": "John",
+  "middleName": null,
+  "lastName": "Smith",
+  "dateOfBirth": "1978-02-20",
+  "vulnerability": {
+    "adaptation": "PreferredCommunicationMethod",
+    "other": null
+  },
+  "email": "john.smith@example.com",
+  "phone": "07700 900456",
+  "addresses": [
+    {
+      "id": "c25f22df-159b-5046-8a83-e7e440525995",
+      "locationType": "Correspondence",
+      "region": "UK",
+      "startDate": "2020-06-01",
+      "endDate": null,
+      "line1": "12 Park Row",
+      "line2": null,
+      "line3": null,
+      "town": "Leeds",
+      "county": "West Yorkshire",
+      "postcode": "LS1 4AP",
+      "country": "United Kingdom"
+    },
+    {
+      "id": "ca235af8-7750-58e4-b5e9-95ea9b4e726e",
+      "locationType": "Correspondence",
+      "region": "UK",
+      "startDate": "2012-04-01",
+      "endDate": "2020-05-31",
+      "line1": "4 Oak Lane",
+      "line2": null,
+      "line3": null,
+      "town": "Harrogate",
+      "county": "North Yorkshire",
+      "postcode": "HG1 2AB",
+      "country": "United Kingdom"
+    }
+  ],
+  "roles": [
+    "Policyholder"
+  ],
+  "supplierTypes": [],
+  "active": true,
+  "createdAt": "2026-12-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

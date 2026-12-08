@@ -1,17 +1,14 @@
 import { useAtomValue, useSetAtom } from 'jotai'
 import { useState } from 'react'
-import { formatAddress } from '../../shared/format'
 import { ApiError } from '../../shared/http'
-import { emptyAddress } from '../../shared/types'
 import { SelectField } from '../../shared/ui/fields'
 import { OrganisationFields } from '../../shared/ui/OrganisationFields'
-import { createEntity, type NewEntity } from './entityApi'
-import { brokersAtom, captivesAtom, insurersAtom, reInsurersAtom } from './entityAtoms'
-import { entityRoleLabels, type EntityRole } from './entityTypes'
+import { AddressesView } from '../../shared/ui/AddressViews'
+import { createEntity } from './entityApi'
+import { entityListAtoms } from './entityAtoms'
+import { entityRoleLabels, newEntityForm, type EntityForm, type EntityRole } from './entityTypes'
 
-const listAtoms = { Insurer: insurersAtom, Broker: brokersAtom, ReInsurer: reInsurersAtom, Captive: captivesAtom }
-
-// Pick an existing entity (insurer, broker, re-insurer, captive), or create a new one on the spot (POST /api/v1/entities).
+// Pick an existing organisation (insurer, broker, re-insurer, captive), or create a new one on the spot (POST /api/v1/entities).
 // A created entity is saved straight away and selected.
 export function EntityPicker({ role, value, onChange, excludeIds = [], required = true }: {
   role: EntityRole
@@ -20,9 +17,9 @@ export function EntityPicker({ role, value, onChange, excludeIds = [], required 
   onChange: (id: string) => void
   excludeIds?: string[]
 }) {
-  const entities = useAtomValue(listAtoms[role])
-  const refreshList = useSetAtom(listAtoms[role])
-  const [draft, setDraft] = useState<NewEntity | null>(null)
+  const entities = useAtomValue(entityListAtoms[role])
+  const refreshList = useSetAtom(entityListAtoms[role])
+  const [draft, setDraft] = useState<EntityForm | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
@@ -53,7 +50,8 @@ export function EntityPicker({ role, value, onChange, excludeIds = [], required 
         <OrganisationFields
           name={draft.name}
           phone={draft.phone}
-          address={draft.address}
+          email={draft.email}
+          addresses={draft.addresses}
           onChange={(patch) => setDraft({ ...draft, ...patch })}
         />
         <div className="row actions">
@@ -75,12 +73,15 @@ export function EntityPicker({ role, value, onChange, excludeIds = [], required 
           onChange={onChange}
           options={options.map((e) => ({ value: e.id, label: e.name }))}
         />
-        <button className="btn" onClick={() => setDraft({ name: '', phone: '', address: emptyAddress(), roles: [role] })}>
+        <button className="btn" onClick={() => setDraft(newEntityForm('Organisation', role))}>
           ＋ Create new {label}
         </button>
       </div>
       {selected && (
-        <p className="muted small">{[selected.phone, formatAddress(selected.address)].filter(Boolean).join(' · ')}</p>
+        <div className="muted small">
+          {selected.phone && <p>{selected.phone}</p>}
+          <AddressesView addresses={selected.addresses} />
+        </div>
       )}
     </>
   )

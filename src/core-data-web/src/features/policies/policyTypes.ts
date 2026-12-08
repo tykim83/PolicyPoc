@@ -1,4 +1,7 @@
 import type { Address } from '../../shared/types'
+import type { EntityType, Vulnerability } from '../entities/entityTypes'
+
+export type { Vulnerability }
 
 // Mirrors the API (GetPoliciesResponse, GetPolicyByIdResponse, PolicyForm).
 
@@ -25,8 +28,6 @@ export type ExcessAmount = { compulsory: number | null; voluntary: number | null
 export type ExcessCategory = 'accidentalDamage' | 'glassReplacement' | 'glassRepair' | 'fireAndTheft' | 'maliciousDamage' | 'contents'
 export type Excess = Partial<Record<ExcessCategory, ExcessAmount | null>>
 
-export type Vulnerability = { adaptation: string | null; other: string | null }
-
 export type Person = {
   title: string | null
   firstName: string | null
@@ -35,22 +36,30 @@ export type Person = {
   dateOfBirth: string | null
   email: string | null
   phone: string | null
-  address: Address | null
+  addresses: Address[]
   vulnerability: Vulnerability | null
+}
+
+// What the policy form sends: the policyholder entity, which of its addresses apply, and the excess.
+export type Policyholder = {
+  entityId: string
+  addressIds: string[]
   excessOverride: Excess | null
 }
 
-export type Policyholder = Person & {
-  id: string
+// What GET /policies/{id} returns: the link and excess from the policy, the rest from the entity.
+// addresses = only the ones selected for this policy. entityType is null if the entity is gone.
+export type PolicyholderDetail = Person & Policyholder & {
+  name: string
   isLead: boolean
-  type: 'Person' | 'Organisation' | ''
-  name: string | null
+  entityType: EntityType | null
 }
 
 export type Driver = Person & {
   id: string
   startDate: string | null
   endDate: string | null
+  excessOverride: Excess | null
 }
 
 export type Vehicle = {
@@ -117,7 +126,7 @@ export type PolicyDetail = {
   reInsurer: Ref<'entityId'> | null
   captive: Ref<'entityId'> | null
   brokers: Ref<'entityId'>[]
-  policyholders: Policyholder[]
+  policyholders: PolicyholderDetail[]
   drivers: Driver[]
   anyDriverUnnamed: AnyDriverUnnamed
   excess: Excess

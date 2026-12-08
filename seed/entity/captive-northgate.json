@@ -6,15 +6,22 @@
   "tenant": "claims",
   "name": "Northgate Captive Insurance PCC Ltd",
   "phone": "01481 700 100",
-  "address": {
-    "line1": "Dorey Court",
-    "line2": "Admiral Park",
-    "line3": null,
-    "town": "St Peter Port",
-    "county": "Guernsey",
-    "postcode": "GY1 2HT",
-    "country": "United Kingdom"
-  },
+  "addresses": [
+    {
+      "id": "369a2e98-7742-5ffb-ab65-e875c6e8f717",
+      "locationType": "Correspondence",
+      "region": "UK",
+      "startDate": null,
+      "endDate": null,
+      "line1": "Dorey Court",
+      "line2": "Admiral Park",
+      "line3": null,
+      "town": "St Peter Port",
+      "county": "Guernsey",
+      "postcode": "GY1 2HT",
+      "country": "United Kingdom"
+    }
+  ],
   "roles": [
     "Captive"
   ],

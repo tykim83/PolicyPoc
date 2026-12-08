@@ -6,15 +6,22 @@
   "tenant": "claims",
   "name": "Marsh Ltd",
   "phone": "020 7357 1000",
-  "address": {
-    "line1": "1 Tower Place West",
-    "line2": null,
-    "line3": null,
-    "town": "London",
-    "county": null,
-    "postcode": "EC3R 5BU",
-    "country": "United Kingdom"
-  },
+  "addresses": [
+    {
+      "id": "91956528-4268-516b-b0f8-640bb20784d3",
+      "locationType": "Correspondence",
+      "region": "UK",
+      "startDate": null,
+      "endDate": null,
+      "line1": "1 Tower Place West",
+      "line2": null,
+      "line3": null,
+      "town": "London",
+      "county": null,
+      "postcode": "EC3R 5BU",
+      "country": "United Kingdom"
+    }
+  ],
   "roles": [
     "Broker"
   ],

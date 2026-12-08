@@ -6,15 +6,22 @@
   "tenant": "claims",
   "name": "Hughes Insurance Services Ltd",
   "phone": "01904 000789",
-  "address": {
-    "line1": "3 High Street",
-    "line2": null,
-    "line3": null,
-    "town": "York",
-    "county": "North Yorkshire",
-    "postcode": "YO1 7HU",
-    "country": "United Kingdom"
-  },
+  "addresses": [
+    {
+      "id": "f33d7c37-2a27-51ce-9e0e-5e0a05f28460",
+      "locationType": "Correspondence",
+      "region": "UK",
+      "startDate": null,
+      "endDate": null,
+      "line1": "3 High Street",
+      "line2": null,
+      "line3": null,
+      "town": "York",
+      "county": "North Yorkshire",
+      "postcode": "YO1 7HU",
+      "country": "United Kingdom"
+    }
+  ],
   "roles": [
     "Broker"
   ],

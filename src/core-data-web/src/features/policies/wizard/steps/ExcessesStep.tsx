@@ -13,7 +13,7 @@ type Party = { key: string; label: string; role: string; override: Excess | null
 function overrideParties(d: PolicyDraft): Party[] {
   const holders: Party[] = d.policyholders.map((h, i) => ({
         key: `ph-${i}`,
-        label: (h.type === 'Organisation' ? h.name : personName(h)) || `Policyholder ${i + 1}`,
+        label: h.name || `Policyholder ${i + 1}`,
         role: i === 0 ? 'Main policyholder' : 'Policyholder',
         override: h.excessOverride,
         set: (o) => ({ policyholders: replaceAt(d.policyholders, i, { ...h, excessOverride: o }) }),

@@ -6,7 +6,7 @@ export const classesOfBusiness = ['Motor', 'Motor Fleet', 'Commercial Motor']
 export const subClassesOfBusiness = ['Private Car', 'Commercial Vehicle', 'Fleet', 'Motor Trade', 'Taxi / Private Hire']
 export const titles = ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr', 'Mx']
 export const jurisdictions = ['England & Wales', 'Scotland', 'Northern Ireland', 'Republic of Ireland']
-export const regions = ['UK', 'UK Branch', 'Ireland']
+export { regions } from '../../shared/types' // same list as an address region for now
 export const policyTriggerDates = ['Date of Incident', 'Instruction Date']
 export const vehicleUses = [
   'Social, domestic & pleasure',

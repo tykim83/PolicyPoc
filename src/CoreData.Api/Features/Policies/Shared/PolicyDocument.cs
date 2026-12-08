@@ -67,25 +67,19 @@ public sealed record ClientRef(string ClientId, string Name);
 public sealed record SchemeRef(string SchemeId, string Name);
 public sealed record EntityRef(string EntityId, string Name);
 
-// A policyholder is an Organisation (Name) or a Person (Title/FirstName/.../LastName).
+// A policyholder is an entity (person or organisation, role Policyholder), so it can be on many policies.
+// The policy keeps the link, a snapshot of the name (for lists), which of the entity's
+// addresses apply to this policy, and the excess: excess belongs to the policy, not the entity.
 public sealed record Policyholder
 {
-    public string Id { get; init; } = "";
+    public string EntityId { get; init; } = "";
+    public string Name { get; init; } = "";
     public bool IsLead { get; init; }
-    public string Type { get; init; } = "";
-    public string? Name { get; init; }
-    public string? Title { get; init; }
-    public string? FirstName { get; init; }
-    public string? MiddleName { get; init; }
-    public string? LastName { get; init; }
-    public DateOnly? DateOfBirth { get; init; }
-    public string? Email { get; init; }
-    public string? Phone { get; init; }
-    public Address? Address { get; init; }
-    public Vulnerability? Vulnerability { get; init; }
+    public IReadOnlyList<string> AddressIds { get; init; } = [];
     public Excess? ExcessOverride { get; init; }
 }
 
+// A named driver stays inside the policy for now.
 public sealed record Driver
 {
     public string Id { get; init; } = "";
@@ -96,7 +90,7 @@ public sealed record Driver
     public DateOnly? DateOfBirth { get; init; }
     public string? Email { get; init; }
     public string? Phone { get; init; }
-    public Address? Address { get; init; }
+    public IReadOnlyList<Address> Addresses { get; init; } = [];
     public DateOnly? StartDate { get; init; }
     public DateOnly? EndDate { get; init; }
     public Vulnerability? Vulnerability { get; init; }
@@ -142,8 +136,6 @@ public sealed record Vehicle
     public DateOnly? EndDate { get; init; }
 }
 
-public sealed record Vulnerability(string? Adaptation, string? Other);
-
 // Used for the policy excess and for per-person overrides (where only some values are set).
 public sealed record Excess
 {
@@ -159,17 +151,3 @@ public sealed record Excess
 }
 
 public sealed record ExcessAmount(decimal? Compulsory, decimal? Voluntary);
-
-public static class PersonNames
-{
-    // "Mr John Smith" for a person, the organisation name for an organisation.
-    public static string DisplayName(this Policyholder holder) => holder.Type == "Organisation"
-        ? holder.Name ?? ""
-        : Join(holder.Title, holder.FirstName, holder.MiddleName, holder.LastName);
-
-    public static string DisplayName(this Driver driver) =>
-        Join(driver.Title, driver.FirstName, driver.MiddleName, driver.LastName);
-
-    private static string Join(params string?[] parts) =>
-        string.Join(' ', parts.Where(p => !string.IsNullOrWhiteSpace(p)));
-}

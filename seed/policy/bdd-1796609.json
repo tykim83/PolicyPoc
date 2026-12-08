@@ -43,52 +43,21 @@
   "brokers": [],
   "policyholders": [
     {
-      "id": "5b8e2d4f-6a1c-4e3b-9d7f-0a1b2c3d4e01",
+      "entityId": "5b8e2d4f-6a1c-4e3b-9d7f-0a1b2c3d4e01",
+      "name": "Mr John Smith",
       "isLead": true,
-      "type": "Person",
-      "title": "Mr",
-      "firstName": "John",
-      "middleName": null,
-      "lastName": "Smith",
-      "dateOfBirth": "1978-02-20",
-      "email": "john.smith@example.com",
-      "phone": "07700 900456",
-      "address": {
-        "line1": "12 Park Row",
-        "line2": null,
-        "line3": null,
-        "town": "Leeds",
-        "county": "West Yorkshire",
-        "postcode": "LS1 4AP",
-        "country": "United Kingdom"
-      },
-      "vulnerability": {
-        "adaptation": "PreferredCommunicationMethod",
-        "other": null
-      },
+      "addressIds": [
+        "c25f22df-159b-5046-8a83-e7e440525995"
+      ],
       "excessOverride": null
     },
     {
-      "id": "5b8e2d4f-6a1c-4e3b-9d7f-0a1b2c3d4e02",
+      "entityId": "5b8e2d4f-6a1c-4e3b-9d7f-0a1b2c3d4e02",
+      "name": "Mrs Emma Smith",
       "isLead": false,
-      "type": "Person",
-      "title": "Mrs",
-      "firstName": "Emma",
-      "middleName": null,
-      "lastName": "Smith",
-      "dateOfBirth": "1980-07-02",
-      "email": null,
-      "phone": null,
-      "address": {
-        "line1": "12 Park Row",
-        "line2": null,
-        "line3": null,
-        "town": "Leeds",
-        "county": "West Yorkshire",
-        "postcode": "LS1 4AP",
-        "country": "United Kingdom"
-      },
-      "vulnerability": null,
+      "addressIds": [
+        "478379a5-dab2-57b9-8963-d84ad019a8f2"
+      ],
       "excessOverride": {
         "accidentalDamage": {
           "compulsory": null,
@@ -127,18 +96,25 @@
       "dateOfBirth": "2006-01-12",
       "email": null,
       "phone": "07700 900333",
-      "address": {
-        "line1": "12 Park Row",
-        "line2": null,
-        "line3": null,
-        "town": "Leeds",
-        "county": "West Yorkshire",
-        "postcode": "LS1 4AP",
-        "country": "United Kingdom"
-      },
+      "addresses": [
+        {
+          "id": "8c1fe3e6-b478-519c-a92f-7752933e00ac",
+          "locationType": "Correspondence",
+          "region": "UK",
+          "startDate": null,
+          "endDate": null,
+          "line1": "12 Park Row",
+          "line2": null,
+          "line3": null,
+          "town": "Leeds",
+          "county": "West Yorkshire",
+          "postcode": "LS1 4AP",
+          "country": "United Kingdom"
+        }
+      ],
       "vulnerability": {
         "adaptation": "OtherRequirements",
-        "other": "Hearing impaired – contact by text or email"
+        "other": "Hearing impaired \u2013 contact by text or email"
       },
       "excessOverride": {
         "accidentalDamage": {

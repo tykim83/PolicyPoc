@@ -6,15 +6,22 @@
   "tenant": "claims",
   "name": "AXA Insurance UK plc",
   "phone": "0330 024 1234",
-  "address": {
-    "line1": "20 Gracechurch Street",
-    "line2": null,
-    "line3": null,
-    "town": "London",
-    "county": null,
-    "postcode": "EC3V 0BG",
-    "country": "United Kingdom"
-  },
+  "addresses": [
+    {
+      "id": "18a6a92a-98e2-57c3-a7e8-031e649d63c1",
+      "locationType": "Correspondence",
+      "region": "UK",
+      "startDate": null,
+      "endDate": null,
+      "line1": "20 Gracechurch Street",
+      "line2": null,
+      "line3": null,
+      "town": "London",
+      "county": null,
+      "postcode": "EC3V 0BG",
+      "country": "United Kingdom"
+    }
+  ],
   "roles": [
     "Insurer"
   ],

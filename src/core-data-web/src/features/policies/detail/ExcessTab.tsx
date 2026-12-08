@@ -7,7 +7,7 @@ import { ExcessTable } from './ExcessViews'
 export function ExcessTab({ policy: p }: { policy: PolicyDetail }) {
   const currency = p.currency ?? 'GBP'
   const overrides: { label: string; role: string; override: Excess | null }[] = [
-    ...p.policyholders.map((h, i) => ({ label: h.type === 'Organisation' ? h.name ?? '' : personName(h), role: i === 0 ? 'Main policyholder' : 'Policyholder', override: h.excessOverride })),
+    ...p.policyholders.map((h, i) => ({ label: h.name, role: i === 0 ? 'Main policyholder' : 'Policyholder', override: h.excessOverride })),
     ...p.drivers.map((d) => ({ label: personName(d), role: 'Named driver', override: d.excessOverride })),
     ...(p.anyDriverUnnamed.enabled ? [{ label: 'Any driver – Unnamed', role: 'Driver', override: p.anyDriverUnnamed.excessOverride }] : []),
   ].filter((x) => hasAnyValue(x.override))

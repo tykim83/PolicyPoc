@@ -1,4 +1,5 @@
-import { formatAddress, formatDate, personName } from '../../../shared/format'
+import { formatDate, personName } from '../../../shared/format'
+import { AddressesView } from '../../../shared/ui/AddressViews'
 import { Accordion, Empty, KeyValues, Panel } from '../../../shared/ui/layout'
 import { adaptations, labelOf } from '../policyLookups'
 import type { Excess, Person, PolicyDetail } from '../policyTypes'
@@ -15,16 +16,18 @@ export function PeopleTab({ policy: p }: { policy: PolicyDetail }) {
         ) : (
           p.policyholders.map((h, i) => (
             <Accordion
-              key={h.id}
+              key={h.entityId}
               open={i === 0}
-              title={h.type === 'Organisation' ? h.name : personName(h)}
-              tags={[h.isLead ? 'Main policyholder' : 'Policyholder', h.type]}
+              title={h.name}
+              tags={[h.isLead ? 'Main policyholder' : 'Policyholder', h.entityType ?? 'Not found']}
             >
-              {h.type === 'Organisation' ? (
-                <KeyValues items={[['Organisation name', h.name], ['Contact number', h.phone], ['Address', formatAddress(h.address)]]} />
-              ) : (
+              {h.entityType === 'Person' ? (
                 <PersonDetails person={h} />
+              ) : (
+                <KeyValues items={[['Organisation name', h.name], ['Contact number', h.phone], ['Email address', h.email]]} />
               )}
+              <h4>Addresses on this policy</h4>
+              <AddressesView addresses={h.addresses} empty="No addresses selected" />
               <h4>Excesses</h4>
               {excess(h.excessOverride)}
             </Accordion>
@@ -38,6 +41,8 @@ export function PeopleTab({ policy: p }: { policy: PolicyDetail }) {
           <Accordion key={d.id} title={personName(d)} tags={['Named driver']}>
             <KeyValues items={[['Date cover started', formatDate(d.startDate)], ['Date cover ended', formatDate(d.endDate)]]} />
             <PersonDetails person={d} />
+            <h4>Addresses</h4>
+            <AddressesView addresses={d.addresses} />
             <h4>Excesses</h4>
             {excess(d.excessOverride)}
           </Accordion>
@@ -69,7 +74,6 @@ function PersonDetails({ person }: { person: Person }) {
         <summary>Show more</summary>
         <KeyValues items={[
           ['Contact number', person.phone],
-          ['Address', formatAddress(person.address)],
           ['Vulnerable customer', vulnerability ? 'Yes' : 'No'],
           ...(vulnerability
             ? [['Adaptation', vulnerability.adaptation === 'OtherRequirements' ? vulnerability.other : labelOf(adaptations, vulnerability.adaptation)] as [string, string | null]]

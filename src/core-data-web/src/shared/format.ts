@@ -18,6 +18,11 @@ export function formatMoney(value: number | null | undefined, currency = 'GBP'):
   return value.toLocaleString('en-GB', { style: 'currency', currency, maximumFractionDigits: 2, minimumFractionDigits: 0 })
 }
 
+// "GBP" -> "£", "EUR" -> "€"
+export function currencySymbol(currency = 'GBP'): string {
+  return (0).toLocaleString('en-GB', { style: 'currency', currency }).replace(/[\d.,\s]/g, '')
+}
+
 // "FullyComprehensive" -> "Fully Comprehensive"
 export function splitWords(value: string | null | undefined): string {
   return (value ?? '').replace(/([a-z])([A-Z])/g, '$1 $2')
@@ -29,6 +34,14 @@ export function formatAddress(address: Address | null | undefined): string {
   return [address.line1, address.line2, address.line3, address.town, address.county, address.postcode, address.country]
     .filter(Boolean)
     .join(', ')
+}
+
+// "01/03/2021 – 31/05/2024", "From 01/03/2021", "Until 31/05/2024" or ''.
+export function formatPeriod(start: string | null | undefined, end: string | null | undefined): string {
+  if (start && end) return `${formatDate(start)} – ${formatDate(end)}`
+  if (start) return `From ${formatDate(start)}`
+  if (end) return `Until ${formatDate(end)}`
+  return ''
 }
 
 export function personName(p: { title?: string | null; firstName?: string | null; middleName?: string | null; lastName?: string | null }): string {

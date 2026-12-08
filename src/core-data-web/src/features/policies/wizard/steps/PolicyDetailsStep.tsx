@@ -1,3 +1,4 @@
+import { currencySymbol } from '../../../../shared/format'
 import { NumberField, SelectField, TextField, YesNoField } from '../../../../shared/ui/fields'
 import { Info } from '../../../../shared/ui/layout'
 import { clientTypeLabels } from '../../../clients/clientTypes'
@@ -10,6 +11,7 @@ export function PolicyDetailsStep() {
   const client = useDraftClient()
   const scheme = client?.schemes.find((s) => s.id === draft.schemeId)
   const currencies = scheme?.currencies ?? []
+  const symbol = currencySymbol(draft.currency || 'GBP')
 
   return (
     <>
@@ -17,8 +19,10 @@ export function PolicyDetailsStep() {
       <h3>Policy details</h3>
       <div className="grid">
         <SelectField label="Policy type" required value={draft.policyType} onChange={(policyType) => update({ policyType })} options={policyTypes} />
-        <TextField label="Policy number" required value={draft.policyNumber} onChange={(policyNumber) => update({ policyNumber })} />
         <SelectField label="Cover type" required value={draft.coverType} onChange={(coverType) => update({ coverType })} options={coverTypes} />
+        <SelectField label="Class of business" value={draft.classOfBusiness} onChange={(classOfBusiness) => update({ classOfBusiness })} options={classesOfBusiness} />
+        <SelectField label="Sub class of business" value={draft.subClassOfBusiness} onChange={(subClassOfBusiness) => update({ subClassOfBusiness })} options={subClassesOfBusiness} />
+        <TextField label="Policy number" required value={draft.policyNumber} onChange={(policyNumber) => update({ policyNumber })} />
         {draft.policyType === 'Fleet' ? (
           <SelectField
             label="Year of account"
@@ -47,10 +51,7 @@ export function PolicyDetailsStep() {
           </div>
         ) : <div />}
 
-        <SelectField label="Class of business" value={draft.classOfBusiness} onChange={(classOfBusiness) => update({ classOfBusiness })} options={classesOfBusiness} />
-        <SelectField label="Sub class of business" value={draft.subClassOfBusiness} onChange={(subClassOfBusiness) => update({ subClassOfBusiness })} options={subClassesOfBusiness} />
         <TextField label="Type of insurer" hint="= client type" value={client ? clientTypeLabels[client.clientType] : ''} />
-        <NumberField label="Deductible" value={draft.deductible} onChange={(deductible) => update({ deductible })} />
         {currencies.length > 1 ? (
           <SelectField label="Currency" hint="from scheme" value={draft.currency} onChange={(currency) => update({ currency })} options={currencies} blank={false} />
         ) : (
@@ -72,15 +73,15 @@ export function PolicyDetailsStep() {
 
       <h3>Financial</h3>
       <div className="grid">
-        <NumberField label="Aggregate" value={draft.aggregate} onChange={(aggregate) => update({ aggregate })} />
-        <div />
+        <NumberField label="Deductible" hint={symbol} value={draft.deductible} onChange={(deductible) => update({ deductible })} />
+        <NumberField label="Aggregate" hint={symbol} value={draft.aggregate} onChange={(aggregate) => update({ aggregate })} />
         <YesNoField label="Imprest" value={draft.imprest} onChange={(imprest) => update({ imprest })} />
         {draft.imprest ? (
-          <NumberField label="Imprest transaction limit" value={draft.imprestTransactionLimit} onChange={(imprestTransactionLimit) => update({ imprestTransactionLimit })} />
+          <NumberField label="Imprest transaction limit" hint={symbol} value={draft.imprestTransactionLimit} onChange={(imprestTransactionLimit) => update({ imprestTransactionLimit })} />
         ) : <div />}
         <YesNoField label="Associated refund account" value={draft.associatedRefundAccount} onChange={(associatedRefundAccount) => update({ associatedRefundAccount })} />
         {draft.associatedRefundAccount ? (
-          <NumberField label="Non ranking excess" value={draft.nonRankingExcess} onChange={(nonRankingExcess) => update({ nonRankingExcess })} />
+          <NumberField label="Non ranking excess" hint={symbol} value={draft.nonRankingExcess} onChange={(nonRankingExcess) => update({ nonRankingExcess })} />
         ) : <div />}
       </div>
     </>

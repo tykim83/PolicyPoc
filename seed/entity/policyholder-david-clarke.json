@@ -1,0 +1,39 @@
+{
+  "id": "0f6c1a9e-2b3d-4c5e-8f7a-1b2c3d4e5f02",
+  "type": "Entity",
+  "entityType": "Person",
+  "partitionKey": "0f6c1a9e-2b3d-4c5e-8f7a-1b2c3d4e5f02",
+  "tenant": "claims",
+  "name": "Mr David Clarke",
+  "title": "Mr",
+  "firstName": "David",
+  "middleName": null,
+  "lastName": "Clarke",
+  "dateOfBirth": "1975-11-03",
+  "vulnerability": null,
+  "email": "d.clarke@harbourfleet.example",
+  "phone": "0117 496 0400",
+  "addresses": [
+    {
+      "id": "73170bd1-8d53-530d-9997-23822d45a6ac",
+      "locationType": "Correspondence",
+      "region": "UK",
+      "startDate": null,
+      "endDate": null,
+      "line1": "2 Temple Quay",
+      "line2": null,
+      "line3": null,
+      "town": "Bristol",
+      "county": null,
+      "postcode": "BS1 6DZ",
+      "country": "United Kingdom"
+    }
+  ],
+  "roles": [
+    "Policyholder"
+  ],
+  "supplierTypes": [],
+  "active": true,
+  "createdAt": "2026-12-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

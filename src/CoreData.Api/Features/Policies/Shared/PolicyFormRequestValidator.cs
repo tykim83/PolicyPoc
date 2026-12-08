@@ -1,3 +1,4 @@
+using CoreData.Api.Shared;
 using FluentValidation;
 
 namespace CoreData.Api.Features.Policies.Shared;
@@ -45,14 +46,13 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
         // Step 4 – people
         // The policyholder is never the client: at least one is always captured.
         RuleFor(x => x.Policyholders).NotEmpty().WithMessage("Add at least one policyholder");
-        RuleFor(x => x.Policyholders).Must(h => AreUnique(h.Select(p => p.Id))).WithMessage("Two policyholders have the same id");
-        RuleFor(x => x.Drivers).Must(d => AreUnique(d.Select(p => p.Id))).WithMessage("Two drivers have the same id");
+        RuleFor(x => x.Policyholders).Must(h => h.Select(p => p.EntityId).Distinct().Count() == h.Count).WithMessage("The same policyholder is added twice");
+        RuleFor(x => x.Drivers).Must(d => Ids.AreUnique(d.Select(p => p.Id))).WithMessage("Two drivers have the same id");
         RuleForEach(x => x.Policyholders).ChildRules(holder =>
         {
-            holder.RuleFor(h => h.Type).Must(BeOneOf(PolicyLookups.PolicyholderTypes)).WithMessage("Select Person or Organisation");
-            holder.RuleFor(h => h.Name).NotEmpty().When(h => h.Type == "Organisation").WithMessage("Organisation name is required");
-            holder.RuleFor(h => h.LastName).NotEmpty().When(h => h.Type == "Person").WithMessage("Last name is required");
-            holder.RuleFor(h => h.Vulnerability).SetValidator(new VulnerabilityValidator()!).When(h => h.Vulnerability is not null);
+            // The entity and its addresses are checked in PolicyReferenceResolver.
+            holder.RuleFor(h => h.EntityId).NotEmpty().WithMessage("Select or create the policyholder");
+            holder.RuleFor(h => h.AddressIds).Must(ids => ids.Distinct().Count() == ids.Count).WithMessage("The same address is selected twice");
         });
 
         RuleForEach(x => x.Drivers).ChildRules(driver =>
@@ -64,10 +64,12 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
                 .When(d => d.EndDate is not null && d.StartDate is not null)
                 .WithMessage("Date cover ended must be after date cover started");
             driver.RuleFor(d => d.Vulnerability).SetValidator(new VulnerabilityValidator()!).When(d => d.Vulnerability is not null);
+            driver.RuleFor(d => d.Addresses).Must(Address.HaveUniqueIds).WithMessage("Two addresses have the same id");
+            driver.RuleForEach(d => d.Addresses).SetValidator(new AddressValidator());
         });
 
         // Step 5 – vehicles
-        RuleFor(x => x.Vehicles).Must(v => AreUnique(v.Select(x => x.Id))).WithMessage("Two vehicles have the same id");
+        RuleFor(x => x.Vehicles).Must(v => Ids.AreUnique(v.Select(x => x.Id))).WithMessage("Two vehicles have the same id");
         RuleFor(x => x.Vehicles).Must(NotOverlapOnCover).WithMessage("The same vehicle is on cover twice at the same time");
         RuleForEach(x => x.Vehicles).ChildRules(vehicle =>
         {
@@ -95,13 +97,6 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
 
     private static Func<string?, bool> BeOneOf(string[] allowed) => value => value is not null && allowed.Contains(value);
 
-    // New people come without an id; the ids that are sent must not repeat.
-    private static bool AreUnique(IEnumerable<string?> ids)
-    {
-        var sent = ids.Where(id => !string.IsNullOrWhiteSpace(id)).ToList();
-        return sent.Distinct().Count() == sent.Count;
-    }
-
     // A registration can appear more than once (off cover, then back on), but not with overlapping cover dates.
     // No start or end date counts as open-ended.
     private static bool NotOverlapOnCover(IReadOnlyList<Vehicle> vehicles)
@@ -128,14 +123,5 @@ public sealed class PolicyFormRequestValidator : AbstractValidator<PolicyFormReq
             .OfType<ExcessAmount>();
 
         return all.All(a => a.Compulsory is null or >= 0 && a.Voluntary is null or >= 0);
-    }
-
-    private sealed class VulnerabilityValidator : AbstractValidator<Vulnerability>
-    {
-        public VulnerabilityValidator()
-        {
-            RuleFor(v => v.Adaptation).Must(BeOneOf(PolicyLookups.Adaptations)).WithMessage("Select an adaptation");
-            RuleFor(v => v.Other).NotEmpty().When(v => v.Adaptation == "OtherRequirements").WithMessage("Describe the other requirement(s)");
-        }
     }
 }

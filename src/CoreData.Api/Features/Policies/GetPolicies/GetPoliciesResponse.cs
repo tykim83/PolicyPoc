@@ -33,7 +33,7 @@ public sealed record PolicySummary
         ClassOfBusiness = doc.ClassOfBusiness,
         ClientName = doc.Client.Name,
         SchemeName = doc.Scheme.Name,
-        LeadPolicyholder = doc.Policyholders.FirstOrDefault(p => p.IsLead)?.DisplayName() ?? "",
+        LeadPolicyholder = doc.Policyholders.FirstOrDefault(p => p.IsLead)?.Name ?? "",
         StartDate = doc.StartDate,
         EndDate = doc.EndDate,
         Cancelled = doc.Cancelled,
