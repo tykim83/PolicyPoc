@@ -15,18 +15,10 @@ public sealed class CreatePolicyHandler(CosmosContainers cosmos, PolicyReference
         var now = time.GetUtcNow();
         var document = request.ToDocument(Guid.NewGuid().ToString(), references) with { CreatedAt = now, UpdatedAt = now };
 
-        if (!await cosmos.TryReservePolicyNumberAsync(document.PolicyNumber, document.Id, ct))
+        if (await cosmos.IsPolicyNumberTakenAsync(document.PolicyNumber, document.Id, ct))
             return Result<CreatePolicyResponse>.Conflict("policyNumber", "Policy number already exists");
 
-        try
-        {
-            await cosmos.Policy.CreateItemAsync(document, new PartitionKey(document.PartitionKey), cancellationToken: ct);
-            return Result<CreatePolicyResponse>.Ok(CreatePolicyResponse.FromDocument(document));
-        }
-        catch
-        {
-            await cosmos.ReleasePolicyNumberAsync(document.PolicyNumber, CancellationToken.None);
-            throw;
-        }
+        await cosmos.Policy.CreateItemAsync(document, new PartitionKey(document.PartitionKey), cancellationToken: ct);
+        return Result<CreatePolicyResponse>.Ok(CreatePolicyResponse.FromDocument(document));
     }
 }

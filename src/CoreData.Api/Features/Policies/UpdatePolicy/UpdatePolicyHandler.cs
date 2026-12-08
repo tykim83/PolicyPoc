@@ -25,22 +25,11 @@ public sealed class UpdatePolicyHandler(CosmosContainers cosmos, PolicyReference
 
         var document = request.ToDocument(existing.Id, references) with { CreatedAt = existing.CreatedAt, UpdatedAt = time.GetUtcNow() };
 
-        var numberChanged = !PolicyNumbers.IsSameNumber(existing.PolicyNumber, document.PolicyNumber);
-        if (numberChanged && !await cosmos.TryReservePolicyNumberAsync(document.PolicyNumber, document.Id, ct))
+        if (await cosmos.IsPolicyNumberTakenAsync(document.PolicyNumber, document.Id, ct))
             return Result<UpdatePolicyResponse>.Conflict("policyNumber", "Policy number already exists");
 
-        try
-        {
-            // Last save wins for now (no ETag / If-Match yet, see README).
-            await cosmos.Policy.ReplaceItemAsync(document, document.Id, new PartitionKey(document.PartitionKey), cancellationToken: ct);
-        }
-        catch
-        {
-            if (numberChanged) await cosmos.ReleasePolicyNumberAsync(document.PolicyNumber, CancellationToken.None);
-            throw;
-        }
-
-        if (numberChanged) await cosmos.ReleasePolicyNumberAsync(existing.PolicyNumber, ct);
+        // Last save wins for now (no ETag / If-Match yet, see README).
+        await cosmos.Policy.ReplaceItemAsync(document, document.Id, new PartitionKey(document.PartitionKey), cancellationToken: ct);
 
         return Result<UpdatePolicyResponse>.Ok(UpdatePolicyResponse.FromDocument(document));
     }

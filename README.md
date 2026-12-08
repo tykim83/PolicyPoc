@@ -46,9 +46,7 @@ Unexpected errors are a 500 with a `traceId`.
 
 ## How a few things work
 
-- **Unique policy numbers**: Cosmos unique keys only work inside one partition, so each number has a
-  reservation document (`partitionKey: "policy-numbers"`, id = the number). A second insert with the same id fails,
-  even when two saves arrive together.
+- **Unique policy numbers**: checked with a query across clients before saving (see "Must have before prod").
 - **Concurrent edits**: last save wins for now (see ETag below).
 - **Ids inside a policy**: policyholders, drivers and vehicles keep their id across edits; new ones get a GUID.
 - **Audit**: `createdAt` / `updatedAt` on policies and entities.
@@ -88,6 +86,8 @@ New feature: add `Features/<Area>/<Feature>/`, register it in `<Area>Features.cs
 - **ETag**: two people editing the same policy → the second save silently overwrites the first.
   Return the Cosmos `_etag` as the `ETag` header on GET, require `If-Match` on PUT (428 without it,
   412 when stale) and pass it to Cosmos as `IfMatchEtag`.
+- **Policy number race**: two saves of the same new number at the same moment can both pass the check.
+  Fix: a reservation document per number (id = the number, one shared partition); Cosmos rejects the second insert.
 - **Tenant**: documents have `tenant` but no query filters on it. Take it from the token and filter everywhere.
 - **Paging**: lists return everything. Add `pageSize` + Cosmos continuation token.
 - **Search**: only matches the policy number.
